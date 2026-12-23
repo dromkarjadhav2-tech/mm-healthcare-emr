@@ -2,9 +2,9 @@
   "id": "./",
   "name": "MM Health Care EMR",
   "short_name": "MM Health Care",
-  "description": "MM Health Care clinic EMR and CRM",
+  "description": "MM Health Care clinic EMR",
   "lang": "mr",
-  "start_url": "./mm-healthcare-emr-v24-pwa.html",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
@@ -12,14 +12,8 @@
   "theme_color": "#0a5f9e",
   "icons": [
     {
-      "src": "icons/icon-192.png",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
-    },
-    {
-      "src": "icons/icon-512.png",
-      "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     }
