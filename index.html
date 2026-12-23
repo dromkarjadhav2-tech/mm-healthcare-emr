@@ -286,6 +286,7 @@
       .letterhead-sheet, .cert-clean-sheet { border: 2px solid #063861; margin-top: 0; box-shadow: none; }
     }
   </style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 </head>
 <body>
   <div class="app-shell">
@@ -399,6 +400,8 @@
       <button class="tab-btn" id="btn-tab-cert" onclick="switchTab('cert', this)">📄 सर्टिफिकेट्स</button>
       <button class="tab-btn" id="btn-tab-referral" onclick="switchTab('referral', this)">🏥 रेफरल व रेव्हेन्यू</button>
       <button class="tab-btn" id="btn-tab-crm" onclick="switchTab('crm', this)">📊 क्लिनिक CRM &amp; रजिस्टर</button>
+      <button class="tab-btn" id="btn-tab-contacts" onclick="switchTab('contacts', this)">👥 कॉन्टॅक्ट्स &amp; बॅकअप</button>
+
       <button class="tab-btn" id="btn-tab-studio" onclick="switchTab('studio', this)">🚀 २०२७ प्लॅन &amp; चॅटबॉट</button>
       <button class="tab-btn" id="btn-tab-settings" onclick="switchTab('settings', this)">⚙️ सेटिंग्ज</button>
     </nav>
@@ -496,16 +499,51 @@
           <tbody id="medInputBody"></tbody>
         </table>
 
+        <div class="quick-panel" id="investigationsPanel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <strong style="color:var(--primary-dark); font-size:13px;">🧪 इन्व्हेस्टिगेशन्स / टेस्ट्स (Blood, USG, X-Ray, MRI, CT Scan):</strong>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="toggleInvEditor()">✏️ टेस्ट यादी एडिट / नवीन जोडा</button>
+              <button type="button" class="btn btn-danger btn-sm" onclick="clearSelectedTests()">क्लियर करा</button>
+            </div>
+          </div>
+          <div class="chip-grid" id="invCatFilterChips" style="margin-top:8px;"></div>
+          <div id="invCheckGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(210px, 1fr)); gap:6px; margin-top:8px; max-height:220px; overflow-y:auto; padding:6px; background:#fff; border:1px solid #c2dcf0; border-radius:8px;"></div>
+
+          <div id="invEditorBox" class="hidden" style="margin-top:10px; padding:10px; background:#fff8e6; border:1.5px solid #d4a648; border-radius:8px;">
+            <strong style="font-size:12.5px; color:#5c3c00;">नवीन टेस्ट जोडा (Add Custom Test):</strong>
+            <div class="grid-3" style="margin-top:6px;">
+              <select id="newInvCat">
+                <option value="Blood Tests">Blood Tests</option>
+                <option value="USG / Sonography">USG / Sonography</option>
+                <option value="X-Ray">X-Ray</option>
+                <option value="MRI / CT Scan">MRI / CT Scan</option>
+                <option value="Other">Other</option>
+              </select>
+              <input id="newInvName" type="text" placeholder="टेस्टचे नाव (उदा. Vitamin E, USG Whole Abd)" />
+              <button type="button" class="btn btn-success btn-sm" onclick="addCustomTest()">+ यादीत जोडा</button>
+            </div>
+          </div>
+        </div>
+        <div class="field" style="margin-top:8px;">
+          <label for="rxInvestigations">निवडलेल्या टेस्ट्स / Investigations (येथे एडिट करू शकता)</label>
+          <textarea id="rxInvestigations" placeholder="वरती टिक केलेल्या टेस्ट्स येथे दिसतील; आवश्यकतेनुसार एडिट करा..." oninput="syncAll()"></textarea>
+        </div>
+
         <div class="quick-panel">
-          <strong style="color:var(--primary-dark); font-size:13px;">✨ ॲडव्हाइस / Advice:</strong>
-          <div class="chip-grid" id="adviceQuickChips"></div>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <strong style="color:var(--primary-dark); font-size:13px;">✨ ॲडव्हाइस / Advice (टिक करून निवडा — General, Fever, Pediatric, Gynec):</strong>
+            <button type="button" class="btn btn-danger btn-sm" onclick="clearSelectedAdvices()">क्लियर करा</button>
+          </div>
+          <div id="adviceQuickChips" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(240px, 1fr)); gap:6px; margin-top:8px; max-height:220px; overflow-y:auto; padding:6px; background:#fff; border:1px solid #c2dcf0; border-radius:8px;"></div>
         </div>
         <div class="field" style="margin-top:8px;"><textarea id="rxAdvice" oninput="syncAll()"></textarea></div>
 
         <div class="btn-row">
           <button type="button" class="btn btn-success" onclick="saveVisitRecord()">💾 रेकॉर्ड सेव्ह करा</button>
           <button type="button" class="btn btn-primary" onclick="window.print()">📄 PDF / Print</button>
-          <button type="button" class="btn btn-wa" onclick="sendPrescriptionWhatsApp()">📲 WhatsApp वर पाठवा</button>
+          <button type="button" class="btn btn-wa" onclick="sendPrescriptionWhatsApp()">📲 Text WhatsApp</button>
+          <button type="button" class="btn btn-purple" onclick="sendPdfOnWhatsApp('rx')">📄 PDF WhatsApp वर पाठवा</button>
         </div>
         <div class="status-msg" id="saveStatus"></div>
       </div>
@@ -550,6 +588,11 @@
           <thead><tr><th style="width:40px;">#</th><th id="rxThMed">Medicine</th><th id="rxThQty">Qty</th><th id="rxThHow">Timing</th><th id="rxThDur">Duration</th></tr></thead>
           <tbody id="prevMedBody"><tr><td colspan="5" style="text-align:center; color:var(--muted);">—</td></tr></tbody>
         </table>
+
+        <div id="prevRxInvestigationsBox" class="hidden" style="background:#f0f7ff; border:1.5px solid #0a5f9e; border-left:5px solid #0a5f9e; border-radius:8px; padding:9px 13px; margin:10px 0;">
+          <div id="rxLblInvTitle" style="font-weight:800; color:#063861; font-size:13px;">🧪 सल्ला दिलेल्या तपासण्या / Investigations Advised</div>
+          <div id="prevRxInvestigations" style="font-size:13px; font-weight:700; color:#122638; margin-top:4px; white-space:pre-line;">—</div>
+        </div>
 
         <div class="advice-styled-box">
           <div id="rxLblAdvTitle" style="font-weight:800; color:#3b1759; font-size:13.5px;">✨ सल्ला / Advice</div>
@@ -730,7 +773,8 @@
         </div>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" onclick="window.print()">📄 स्लिप PDF / Print</button>
-          <button type="button" class="btn btn-wa" onclick="sendSlipWhatsApp()">📲 WhatsApp वर पाठवा</button>
+          <button type="button" class="btn btn-wa" onclick="sendSlipWhatsApp()">📲 Text WhatsApp</button>
+          <button type="button" class="btn btn-purple" onclick="sendPdfOnWhatsApp('slip')">📄 स्लिप PDF WhatsApp</button>
         </div>
       </div>
 
@@ -776,7 +820,8 @@
         </div>
         <div class="btn-row">
           <button type="button" class="btn btn-primary" onclick="window.print()">📄 PDF / Print</button>
-          <button type="button" class="btn btn-wa" onclick="sendCertificateWhatsApp()">📲 WhatsApp वर पाठवा</button>
+          <button type="button" class="btn btn-wa" onclick="sendCertificateWhatsApp()">📲 Text WhatsApp</button>
+          <button type="button" class="btn btn-purple" onclick="sendPdfOnWhatsApp('cert')">📄 सर्टिफिकेट PDF WhatsApp</button>
         </div>
       </div>
 
@@ -822,7 +867,7 @@
         <div class="kpi-card"><div class="kpi-label">पूना डायग्नोस्टिक</div><div class="kpi-val" id="refPoonaRev">₹0</div></div>
       </div>
       <table>
-        <thead><tr><th>तारीख</th><th>पेशंट</th><th>सेंटर</th><th>टेस्ट</th><th>रेव्हेन्यू ₹</th></tr></thead>
+        <thead><tr><th>तारीख</th><th>पेशंट</th><th>सेंटर</th><th>टेस्ट</th><th>रेव्हेन्यू ₹</th><th style="width:155px;">कृती (+ / - / Delete)</th></tr></thead>
         <tbody id="referralTableBody"></tbody>
       </table>
     </section>
@@ -840,6 +885,36 @@
       <table>
         <thead><tr><th id="regThDate">तारीख</th><th id="regThTime">वेळ (IST 12-Hr)</th><th id="regThSess">सत्र</th><th id="regThName">नाव</th><th id="regThDiag">सिम्टम्स / निदान</th><th id="regThMed">औषधे</th><th id="regThFee">फी ₹</th></tr></thead>
         <tbody id="recordBookBody"></tbody>
+      </table>
+    </section>
+
+
+    <!-- TAB: PATIENT CONTACTS & BACKUP DIRECTORY -->
+    <section id="tab-contacts" class="card hidden no-print">
+      <h2 class="section-title">👥 पेशंट कॉन्टॅक्ट्स &amp; बॅकअप (MM Health Care Directory)</h2>
+      <div class="quick-panel" style="margin-top:0;">
+        <strong style="font-size:13px; color:var(--primary-dark);">➕ नवीन पेशंट कॉन्टॅक्ट थेट सेव्ह करा:</strong>
+        <div class="grid-4" style="margin-top:8px;">
+          <input id="cAddName" type="text" placeholder="पेशंटचे नाव" />
+          <input id="cAddPhone" type="text" placeholder="WhatsApp नंबर (10 अंकी)" />
+          <input id="cAddAgeSex" type="text" placeholder="वय / लिंग (उदा. 32/F)" />
+          <button type="button" class="btn btn-success btn-sm" onclick="addManualContact()">💾 कॉन्टॅक्ट सेव्ह करा</button>
+        </div>
+        <div style="font-size:12px; color:var(--muted); margin-top:6px;">
+          टीप: वरच्या रजिस्ट्रेशनमध्ये भरलेला पेशंट रेकॉर्ड सेव्ह करताच या यादीत आपोआप जोडला जातो.
+        </div>
+      </div>
+
+      <div class="btn-row" style="margin-top:12px; align-items:center;">
+        <input id="contactSearchInput" type="text" placeholder="नाव किंवा नंबरने शोधा..." style="max-width:260px;" oninput="renderContactsDir()" />
+        <button type="button" class="btn btn-gold btn-sm" onclick="downloadContactsVcf()">📇 मोबाईलसाठी VCF (vCard) डाउनलोड करा</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="downloadContactsCsv()">📊 Excel (CSV) बॅकअप डाउनलोड करा</button>
+      </div>
+      <div class="status-msg" id="contactsStatus"></div>
+
+      <table>
+        <thead><tr><th>कॉन्टॅक्ट नाव (Clinic Prefix)</th><th>WhatsApp नंबर</th><th>वय / लिंग</th><th>शेवटची भेट</th><th>कृती</th></tr></thead>
+        <tbody id="contactsDirBody"></tbody>
       </table>
     </section>
 
@@ -1126,37 +1201,171 @@
     ];
     const COMMON_DIAGNOSES = ["Acute Viral Fever", "URTI", "Bronchitis", "Gastritis / APD", "Acute Gastroenteritis (AGE)", "Hypertension (HTN)", "Type 2 DM", "Myalgia / Low Back Pain", "Osteoarthritis", "UTI", "Dermatitis / Fungal Infection"];
     const MEDICINE_DB = [
+      // 1. Painkiller & Anti-inflammatory
       { cat: "Painkiller", name: "Zerodol-MR Tab (Aceclofenac + Paracetamol + Chlorzoxazone)", mg: "100+325+250 mg" },
       { cat: "Painkiller", name: "Ultracet Tab (Tramadol + Paracetamol)", mg: "37.5+325 mg" },
       { cat: "Painkiller", name: "Zerodol-P / Zerodol-SP / Combiflam / Dolo 650", mg: "Tab" },
+      { cat: "Painkiller", name: "Aceclofenac + Paracetamol (Hifenac-P / Aldigesic-P)", mg: "100+325 mg" },
+      { cat: "Painkiller", name: "Nimesulide + Paracetamol (Sumo / Nice)", mg: "100+325 mg" },
+      { cat: "Painkiller", name: "Etoshine 90 / Etoricoxib (Nucoxia 90)", mg: "90 mg Tab" },
+      { cat: "Painkiller", name: "Diclofenac Gel / Volini / Omnigel", mg: "Topical Gel" },
+      // 2. Fever & Antipyretic
+      { cat: "Fever", name: "Dolo 650 / Crocin 650 / Calpol 650 (Paracetamol)", mg: "650 mg Tab" },
+      { cat: "Fever", name: "Paracetamol 500 mg (Calpol / Crocin)", mg: "500 mg Tab" },
+      { cat: "Fever", name: "Meftal-P / Mefenamic Acid + Paracetamol (Meftal Forte)", mg: "500 mg Tab" },
+      // 3. Antibiotics
+      { cat: "Antibiotic", name: "Augmentin 625 Duo / Moxikind-CV 625 (Amoxycillin+Clav)", mg: "625 mg Tab" },
+      { cat: "Antibiotic", name: "Azithral 500 / Azee 500 (Azithromycin)", mg: "500 mg Tab" },
+      { cat: "Antibiotic", name: "Taxim-O 200 / Zifi 200 (Cefixime)", mg: "200 mg Tab" },
+      { cat: "Antibiotic", name: "Oflox-200 / Ofloxacin + Ornidazole (Oflox-OZ)", mg: "200+500 mg Tab" },
+      { cat: "Antibiotic", name: "Cifran 500 / Ciplox 500 (Ciprofloxacin)", mg: "500 mg Tab" },
+      { cat: "Antibiotic", name: "Doxycycline 100 mg (Doxt-SL / Biodoxi)", mg: "100 mg Cap" },
+      { cat: "Antibiotic", name: "Metrogyl 400 (Metronidazole)", mg: "400 mg Tab" },
+      // 4. Antacid & Acidity / Gastro
+      { cat: "Gastro / Acidity", name: "Pan-D / Pantocid-DSR (Pantoprazole + Domperidone)", mg: "40+30 mg Cap" },
+      { cat: "Gastro / Acidity", name: "Pan 40 / Pantop 40 (Pantoprazole)", mg: "40 mg Tab" },
+      { cat: "Gastro / Acidity", name: "Rablet-D / Rabeprazole + Domperidone", mg: "20+30 mg Cap" },
+      { cat: "Gastro / Acidity", name: "Aciloc 150 / Rantac 150 (Ranitidine)", mg: "150 mg Tab" },
+      { cat: "Gastro / Acidity", name: "Gelusil / Digene / Mucaine Gel Syrup", mg: "200 ml Syp" },
+      { cat: "Gastro / Acidity", name: "Ondan / Emeset 4 mg (Ondansetron - Vomiting)", mg: "4 mg Tab" },
+      { cat: "Gastro / Acidity", name: "Drotin-M / Meftal-Spas (Abdominal Cramps)", mg: "Tab" },
+      { cat: "Gastro / Acidity", name: "Loperamide (Eldoper) / Racecadotril (Redotil 100)", mg: "Cap" },
+      // 5. Anti-Allergic & Cold
+      { cat: "Allergy / Cold", name: "Montair-LC / Montek-LC (Montelukast + Levocetirizine)", mg: "10+5 mg Tab" },
+      { cat: "Allergy / Cold", name: "Levocetirizine 5 mg (Levocet / Xyzal)", mg: "5 mg Tab" },
+      { cat: "Allergy / Cold", name: "Cetirizine 10 mg (Okacet / Cetzine)", mg: "10 mg Tab" },
+      { cat: "Allergy / Cold", name: "Allegra 120 / 180 (Fexofenadine)", mg: "120/180 mg Tab" },
+      { cat: "Allergy / Cold", name: "Sinarest / Cheston Cold / Solvin Cold", mg: "Tab" },
+      { cat: "Allergy / Cold", name: "Otrivin Nasal Spray / Nasivion Adult Drops", mg: "Nasal Drop" },
+      // 6. Cough Syrup
+      { cat: "Cough Syrup", name: "Discodin / Ascoril-LS / Benadryl / Grilinctus / Adulsa Syrup", mg: "100 ml" },
+      { cat: "Cough Syrup", name: "Dr. Reddy's Cough Syrup / Pulmoclear Tab / Honitus", mg: "100 ml/Tab" },
+      { cat: "Cough Syrup", name: "Ascoril-D Plus (Dry Cough) / Alex Syrup", mg: "100 ml Syp" },
+      { cat: "Cough Syrup", name: "Ambrodil-S / Mucolite (Wet Cough)", mg: "100 ml Syp" },
+      // 7. Pediatric
+      { cat: "Pediatric", name: "Calpol Drops / Crocin 120 / Dolo 250 / Ibugesic Plus", mg: "0–12 Yrs" },
+      { cat: "Pediatric", name: "Moxikind-CV / Azithral / Taxim-O Dry Syrup", mg: "Pediatric" },
+      { cat: "Pediatric", name: "Enterogermina 5ml / Vibact-DS / Zinc Syrup / ORS", mg: "Loose Motion" },
+      { cat: "Pediatric", name: "Meftal-P Suspension / Ondem Syrup (Vomiting)", mg: "Pediatric" },
+      { cat: "Pediatric", name: "T-Minic / Solvin Cold Drops / Nasoclear Saline Drops", mg: "Infant/Kid" },
+      // 8. Gynec
+      { cat: "Gynec", name: "Shatavari Kalp / Shatavari Churna / Lukol / Lukengel", mg: "Gynec" },
+      { cat: "Gynec", name: "Fefol / Orofer-XT / Dexorange / Folic Acid / Drotin", mg: "Gynec" },
+      { cat: "Gynec", name: "Duphaston 10 / Susten 200 (Progesterone)", mg: "Tab/Cap" },
+      { cat: "Gynec", name: "Tranexa 500 / Pause 500 (Heavy Bleeding)", mg: "500 mg Tab" },
+      { cat: "Gynec", name: "Candid-V6 / Clotrimazole Vaginal Pessary", mg: "Vaginal Tab" },
+      // 9. Dermat Cream
+      { cat: "Dermat Cream", name: "Ketofress-CT Cream / Candid-B / T-Bact / Betadine / Intragel 5ml", mg: "Cream/Gel" },
+      { cat: "Dermat Cream", name: "Fusidic Acid (Fucidin) / Clotrimazole / Mupirocin Cream", mg: "Cream" },
+      { cat: "Dermat Cream", name: "Itraconazole 100/200 mg (Canditral / Itrasys)", mg: "Cap" },
+      { cat: "Dermat Cream", name: "Terbinafine 250 mg / Fluconazole 150 mg (Forcan)", mg: "Tab" },
+      { cat: "Dermat Cream", name: "Calamine Lotion / Soframycin Cream / Silverex Gel", mg: "Topical" },
+      // 10. IV Fluid
       { cat: "IV Fluid", name: "NS 500 ml / 100 ml IV (Normal Saline 0.9%)", mg: "IV Fluid" },
       { cat: "IV Fluid", name: "RL 500 ml IV (Ringer Lactate)", mg: "IV Fluid" },
       { cat: "IV Fluid", name: "DNS 500 ml IV (Dextrose Normal Saline)", mg: "IV Fluid" },
       { cat: "IV Fluid", name: "D5 / D10 500 ml IV (Dextrose Solution)", mg: "IV Fluid" },
+      // 11. Injection
       { cat: "Injection", name: "Dynapar Injection (Diclofenac)", mg: "IM/IV" },
       { cat: "Injection", name: "CPM Injection (Chlorpheniramine Maleate)", mg: "IM/IV" },
       { cat: "Injection", name: "PCM / Paracetamol Injection", mg: "IV/IM" },
       { cat: "Injection", name: "Lignocaine 2% Injection (लिग्नोकेन)", mg: "Local Inj" },
       { cat: "Injection", name: "Avil Injection (Pheniramine Maleate / एव्हिल)", mg: "IM/IV" },
       { cat: "Injection", name: "TT Injection / Diclodec-H Injection", mg: "IM" },
-      { cat: "Pediatric", name: "Calpol Drops / Crocin 120 / Dolo 250 / Ibugesic Plus", mg: "0–12 Yrs" },
-      { cat: "Pediatric", name: "Moxikind-CV / Azithral / Taxim-O Dry Syrup", mg: "Pediatric" },
-      { cat: "Pediatric", name: "Enterogermina 5ml / Vibact-DS / Zinc Syrup / ORS", mg: "Loose Motion" },
-      { cat: "Gynec", name: "Shatavari Kalp / Shatavari Churna / Lukol / Lukengel", mg: "Gynec" },
-      { cat: "Gynec", name: "Fefol / Orofer-XT / Dexorange / Folic Acid / Drotin", mg: "Gynec" },
-      { cat: "Dermat Cream", name: "Ketofress-CT Cream / Candid-B / T-Bact / Betadine / Intragel 5ml", mg: "Cream/Gel" },
-      { cat: "Dermat Cream", name: "Fusidic Acid (Fucidin) / Clotrimazole / Mupirocin Cream", mg: "Cream" },
-      { cat: "Cough Syrup", name: "Discodin / Ascoril-LS / Benadryl / Grilinctus / Adulsa Syrup", mg: "100 ml" },
-      { cat: "Cough Syrup", name: "Dr. Reddy's Cough Syrup / Pulmoclear Tab / Honitus", mg: "100 ml/Tab" }
+      { cat: "Injection", name: "Pan 40 IV / Emeset 4 mg IV / Monocef 1g IV", mg: "IV Inj" },
+      { cat: "Injection", name: "Neurobion Forte Inj / Optineuron Inj", mg: "IM/IV" },
+      // 12. Vitamins & Supplements
+      { cat: "Vitamins", name: "Becosules / Neurobion Forte / Supradyn Daily", mg: "Cap/Tab" },
+      { cat: "Vitamins", name: "Shelcal 500 / Gemcal (Calcium + Vitamin D3)", mg: "Tab/Cap" },
+      { cat: "Vitamins", name: "D-Rise 60K / Uprise-D3 60000 IU (Cholecalciferol)", mg: "Weekly Cap" },
+      { cat: "Vitamins", name: "Limcee 500 (Vitamin C) / Zincovit / Evion 400 (Vit E)", mg: "Tab/Cap" },
+      { cat: "Vitamins", name: "Methylcobalamin 1500 mcg (Nervijen / Methycobal)", mg: "Tab" },
+      // 13. Diabetes & BP / Cardiac
+      { cat: "BP / Diabetes", name: "Telma 40 / Telmisartan 40 / Amlong 5 (Amlodipine)", mg: "BP Tab" },
+      { cat: "BP / Diabetes", name: "Glycomet 500 SR / Glycomet-GP 1 / GP 2", mg: "Sugar Tab" },
+      { cat: "BP / Diabetes", name: "Atorva 10 / 20 / Rosuvas 10 (Cholesterol)", mg: "Tab" },
+      { cat: "BP / Diabetes", name: "Ecosprin 75 / Clopitab 75 (Blood Thinner)", mg: "Tab" },
+      // 14. ENT & Eye/Ear
+      { cat: "ENT / Eye-Ear", name: "Ciplox Eye/Ear Drops / Moxifloxacin Eye Drops", mg: "Drops" },
+      { cat: "ENT / Eye-Ear", name: "Clearwax / Waxolve Ear Drops (Ear Wax)", mg: "Drops" },
+      { cat: "ENT / Eye-Ear", name: "Betadine Gargle / Hexidine Mouthwash", mg: "Gargle" },
+      // 15. Urology & Renal
+      { cat: "Urology", name: "Citralka / Alkasol Syrup (Urine Burning)", mg: "100 ml Syp" },
+      { cat: "Urology", name: "Urimax 0.4 / Tamsulosin 0.4 mg", mg: "Cap" },
+      { cat: "Urology", name: "Nitrofurantoin 100 mg (Niftran - UTI)", mg: "100 mg Cap" },
+      // 16. Respiratory & Asthma
+      { cat: "Respiratory", name: "Deriphyllin Retard 150 / Doxofylline 400", mg: "Tab" },
+      { cat: "Respiratory", name: "Asthalin / Budecort / Duolin Respules (Nebulization)", mg: "Respule" },
+      { cat: "Respiratory", name: "Asthalin / Foracort 200 Inhaler", mg: "Inhaler" },
+      // 17. Ortho & Muscle Relaxant
+      { cat: "Ortho / Muscle", name: "Thiocolchicoside (Myoril 4/8 mg) / Chlorzoxazone", mg: "Tab" },
+      { cat: "Ortho / Muscle", name: "Pregabalin + Methylcobalamin (Pregalin-M 75)", mg: "Cap" }
     ];
-    const ADVICE_LIST = ["थंड पाणी नका पिऊ / Avoid cold water.", "कोमट पाणी प्या / Drink warm water.", "पुरेशी विश्रांती घ्या / Take adequate rest.", "तळलेले व तिखट टाळा / Avoid oily & spicy food.", "औषधे वेळेवर घ्या / Take medicines on time."];
-    const CAT_FILTERS = ["All", "Painkiller", "IV Fluid", "Injection", "Pediatric", "Gynec", "Dermat Cream", "Cough Syrup"];
+    const ADVICE_LIST = [
+      // General & Fever
+      "थंड पाणी नका पिऊ / Avoid cold water.",
+      "कोमट पाणी प्या / Drink warm water.",
+      "पुरेशी विश्रांती घ्या / Take adequate rest.",
+      "तळलेले व तिखट टाळा / Avoid oily & spicy food.",
+      "औषधे वेळेवर घ्या / Take medicines on time.",
+      "भरपूर पाणी व द्रव पदार्थ प्या (३-४ लिटर) / Drink plenty of fluids (3-4 L/day).",
+      "घसा दुखत असल्यास कोमट मिठाच्या पाण्याने गुळण्या करा / Warm salt-water gargles 3 times/day.",
+      "सर्दी/खोकल्यासाठी दिवसातून २ वेळा वाफ घ्या / Steam inhalation twice daily.",
+      "हलका व ताजा आहार घ्या (खिचडी, वरण-भात, सूप) / Take light, freshly cooked diet.",
+      "दररोज ताप मोजा व नोंद ठेवा / Monitor and record temperature regularly.",
+      // Pediatric / बाळासाठी
+      "बाळाला ORS व उकळून थंड केलेले पाणी वारंवार द्या / Give ORS & boiled cooled water frequently to child.",
+      "बाळाला स्तनपान सुरू ठेवा व डोस वेळेवर द्या / Continue breastfeeding & give pediatric drops on time.",
+      "बाळाला खूप ताप आल्यास कोमट पाण्याच्या पट्ट्या ठेवा / Use tepid sponging if high fever in child.",
+      // Gynec / स्त्रीरोग
+      "गर्भधारणेमध्ये भारी वजन उचलू नका व वेळेवर तपासणी करा / Avoid heavy lifting & attend regular ANC checkups.",
+      "मासिक पाळीत स्वच्छता राखा व भरपूर पाणी प्या / Maintain menstrual hygiene & stay well hydrated.",
+      "लोहयुक्त व पौष्टिक आहार घ्या (पालेभाज्या, खजूर, फळे) / Take iron-rich nutritious diet.",
+      // Gastro / Acidity / BP / Diabetes
+      "जास्त चहा, कॉफी, मद्यपान व धूम्रपान टाळा / Avoid excess tea, coffee, alcohol & smoking.",
+      "मीठ व साखरेचे प्रमाण कमी ठेवा / Reduce salt & sugar intake; walk 30 mins daily.",
+      // Emergency / Follow-up
+      "कोणतीही अ‍ॅलर्जी, धाप किंवा तीव्र त्रास झाल्यास त्वरित संपर्क साधा / Consult immediately if emergency symptoms.",
+      "३ ते ५ दिवसांनी फॉलो-अपसाठी क्लिनिकमध्ये नक्की या / Follow up at clinic after 3–5 days."
+    ];
+    const CAT_FILTERS = ["All", "Painkiller", "Fever", "Antibiotic", "Gastro / Acidity", "Allergy / Cold", "Cough Syrup", "Pediatric", "Gynec", "Dermat Cream", "IV Fluid", "Injection", "Vitamins", "BP / Diabetes", "ENT / Eye-Ear", "Urology", "Respiratory", "Ortho / Muscle"];
 
     function initControls() {
       document.getElementById("symptomsQuickChips").innerHTML = COMMON_SYMPTOMS.map(s => `<button type="button" class="chip-btn" onclick="appendValue('rxComplaints','${escapeJs(s)}')">+ ${escapeHtml(s)}</button>`).join("");
       document.getElementById("diagQuickChips").innerHTML = COMMON_DIAGNOSES.map(d => `<button type="button" class="chip-btn" onclick="appendValue('rxDiagnosis','${escapeJs(d)}')">✓ ${escapeHtml(d)}</button>`).join("");
       document.getElementById("medQuickCatChips").innerHTML = CAT_FILTERS.map(c => `<button type="button" class="chip-btn" onclick="document.getElementById('medName').value='${c==='All'?'':c}'; renderSearchDropdown();">${c}</button>`).join("");
-      document.getElementById("adviceQuickChips").innerHTML = ADVICE_LIST.map(a => `<button type="button" class="chip-btn" onclick="appendValue('rxAdvice','${escapeJs(a)}')">+ ${escapeHtml(a)}</button>`).join("");
+      renderAdviceChecklist();
+    }
+
+
+    function renderAdviceChecklist() {
+      const container = document.getElementById("adviceQuickChips");
+      if (!container) return;
+      const curText = (document.getElementById("rxAdvice")?.value || "");
+      container.innerHTML = ADVICE_LIST.map(a => {
+        const checked = curText.includes(a) ? "checked" : "";
+        return `<label style="display:flex; align-items:flex-start; gap:6px; cursor:pointer; background:#f5fafe; border:1px solid #d4e6f5; border-radius:6px; padding:5px 8px; font-size:11.8px; font-weight:600; color:#122638; margin:0;">
+          <input type="checkbox" ${checked} onchange="toggleAdviceInBox('${escapeJs(a)}', this.checked)" style="width:auto; margin-top:2px;" />
+          <span>${escapeHtml(a)}</span>
+        </label>`;
+      }).join("");
+    }
+    function toggleAdviceInBox(adv, isChecked) {
+      const el = document.getElementById("rxAdvice");
+      if (!el) return;
+      let items = el.value.split(/\n|\|/).map(s => s.trim()).filter(Boolean);
+      if (isChecked) {
+        if (!items.includes(adv)) items.push(adv);
+      } else {
+        items = items.filter(i => i !== adv);
+      }
+      el.value = items.join("\n");
+      syncAll();
+    }
+    function clearSelectedAdvices() {
+      document.getElementById("rxAdvice").value = "";
+      renderAdviceChecklist();
+      syncAll();
     }
 
     function appendValue(id, val) {
@@ -1271,6 +1480,16 @@
       document.getElementById("prevWt").textContent = document.getElementById("vWeight").value || "—";
       document.getElementById("prevRxComplaints").textContent = document.getElementById("rxComplaints").value || "—";
       document.getElementById("prevRxDiagnosis").textContent = document.getElementById("rxDiagnosis").value || "—";
+      const rawInv = (document.getElementById("rxInvestigations")?.value || "").trim();
+      const invBox = document.getElementById("prevRxInvestigationsBox");
+      if (invBox) {
+        if (rawInv) {
+          invBox.classList.remove("hidden");
+          document.getElementById("prevRxInvestigations").textContent = rawInv;
+        } else {
+          invBox.classList.add("hidden");
+        }
+      }
       const rawAdv = document.getElementById("rxAdvice").value.trim();
       document.getElementById("prevRxAdvicePoints").innerHTML = (rawAdv ? rawAdv.split(/\||\n/).map(s=>s.trim()).filter(Boolean) : ["—"]).map(p => `<li>${escapeHtml(p)}</li>`).join("");
 
@@ -1392,7 +1611,7 @@
         medSummary: medicines.length ? medicines.map(m => m.name).join(", ") : "-"
       });
       localStorage.setItem(VISITS_KEY, JSON.stringify(list));
-      renderCrm(); renderGbpPanel(); populateFest2027Patients();
+      renderCrm(); renderContactsDir(); renderGbpPanel(); populateFest2027Patients();
       document.getElementById("saveStatus").textContent = `✅ '${name}' यांचा रेकॉर्ड (${tm12}) सेव्ह झाला!`;
     }
 
@@ -1414,7 +1633,7 @@
       document.getElementById("refTotalRev").textContent = "₹" + list.reduce((s, r) => s + r.revenue, 0).toLocaleString("en-IN");
       document.getElementById("refVigRev").textContent = "₹" + list.filter(r => r.center.includes("Vighnaharta")).reduce((s, r) => s + r.revenue, 0).toLocaleString("en-IN");
       document.getElementById("refPoonaRev").textContent = "₹" + list.filter(r => r.center.includes("Poona")).reduce((s, r) => s + r.revenue, 0).toLocaleString("en-IN");
-      document.getElementById("referralTableBody").innerHTML = list.length ? list.map(r => `<tr><td>${escapeHtml(r.date)}</td><td>${escapeHtml(r.patient)}</td><td>${escapeHtml(r.center)}</td><td>${escapeHtml(r.test)}</td><td><strong>₹${r.revenue}</strong></td></tr>`).join("") : '<tr><td colspan="5" style="text-align:center;">रेफरल नोंद नाही.</td></tr>';
+      document.getElementById("referralTableBody").innerHTML = list.length ? list.map(r => `<tr><td>${escapeHtml(r.date)}</td><td>${escapeHtml(r.patient)}</td><td>${escapeHtml(r.center)}</td><td>${escapeHtml(r.test)}</td><td><strong>₹${r.revenue}</strong></td><td style="white-space:nowrap;"><button type="button" class="btn btn-secondary btn-sm" onclick="adjustRefRevenue('${escapeJs(r.id)}', -50)" title="₹50 कमी करा">-50</button> <button type="button" class="btn btn-secondary btn-sm" onclick="adjustRefRevenue('${escapeJs(r.id)}', 50)" title="₹50 वाढवा">+50</button> <button type="button" class="btn btn-danger btn-sm" onclick="deleteRefEntry('${escapeJs(r.id)}')" title="डिलीट करा">🗑️</button></td></tr>`).join("") : '<tr><td colspan="6" style="text-align:center;">रेफरल नोंद नाही.</td></tr>';
     }
 
     function renderCrm() {
@@ -1471,7 +1690,7 @@
 
     function sendPrescriptionWhatsApp() {
       const tm12 = format12HrIst(document.getElementById("ptTime").value);
-      const msg = `*MM Health Care*\nYour Trusted Care Under One Roof\nDate: ${document.getElementById("ptDate").value} | Time: ${tm12}\nPatient: ${document.getElementById("ptName").value || "-"}\nSymptoms: ${document.getElementById("rxComplaints").value || "-"}\nDiagnosis: ${document.getElementById("rxDiagnosis").value || "-"}\nAdvice: ${document.getElementById("rxAdvice").value || "-"}\n📞 9921830096`;
+      const msg = `*MM Health Care*\nYour Trusted Care Under One Roof\nDate: ${document.getElementById("ptDate").value} | Time: ${tm12}\nPatient: ${document.getElementById("ptName").value || "-"}\nSymptoms: ${document.getElementById("rxComplaints").value || "-"}\nDiagnosis: ${document.getElementById("rxDiagnosis").value || "-"}\nInvestigations: ${(document.getElementById("rxInvestigations")?.value || "-").replace(/\n/g, ", ")}\nAdvice: ${document.getElementById("rxAdvice").value || "-"}\n📞 9921830096`;
       openWa(document.getElementById("ptPhone").value, msg);
     }
     function sendSlipWhatsApp() {
@@ -1530,20 +1749,325 @@
     }
 
     function switchTab(tabId, btnEl) {
-      ["rx","followupreview","gbp","festivals2027","slip","cert","referral","crm","studio","settings"].forEach(id => document.getElementById("tab-" + id).classList.toggle("hidden", id !== tabId));
+      ["rx","followupreview","gbp","festivals2027","slip","cert","referral","crm","contacts","studio","settings"].forEach(id => document.getElementById("tab-" + id).classList.toggle("hidden", id !== tabId));
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
       if (btnEl) btnEl.classList.add("active");
       if (tabId === "festivals2027") { updateFest2027(); populateFest2027Patients(); }
       if (tabId === "followupreview") { syncFollowupReviewBox(); renderFuSchedule(); }
       if (tabId === "gbp") renderGbpPanel();
       if (tabId === "crm") renderCrm();
+      if (tabId === "contacts") renderContactsDir();
       if (tabId === "referral") renderRefs();
     }
 
     function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
     function escapeJs(s) { return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'"); }
 
-    initControls(); generateGbpAiReply(); renderAssets(); renderCrm(); renderRefs(); renderFuSchedule(); renderGbpPanel(); updateFest2027(); populateFest2027Patients(); syncAll();
+
+    /* ===== NEW v25 FEATURES: CONTACTS, EDITABLE TESTS, REFERRAL +/-/DEL, PDF WA ===== */
+    const TESTS_KEY = "mm_emr_tests_v24";
+    const CONTACTS_KEY = "mm_emr_contacts_v24";
+    let activeInvCat = "All";
+
+    const DEFAULT_TESTS_DB = [
+      // Blood Tests
+      { cat: "Blood Tests", name: "CBC (Complete Blood Count)" },
+      { cat: "Blood Tests", name: "CRP (C-Reactive Protein)" },
+      { cat: "Blood Tests", name: "ESR" },
+      { cat: "Blood Tests", name: "LFT (Liver Function Test)" },
+      { cat: "Blood Tests", name: "RFT / KFT (Renal Function Test)" },
+      { cat: "Blood Tests", name: "HbA1c" },
+      { cat: "Blood Tests", name: "Fasting Blood Sugar (FBS)" },
+      { cat: "Blood Tests", name: "PP Blood Sugar (PPBS)" },
+      { cat: "Blood Tests", name: "Random Blood Sugar (RBS)" },
+      { cat: "Blood Tests", name: "Lipid Profile" },
+      { cat: "Blood Tests", name: "Thyroid Profile (T3, T4, TSH)" },
+      { cat: "Blood Tests", name: "Dengue Profile (NS1, IgM, IgG)" },
+      { cat: "Blood Tests", name: "Malaria (MP / Rapid Antigen)" },
+      { cat: "Blood Tests", name: "Widal Test" },
+      { cat: "Blood Tests", name: "Vitamin B12" },
+      { cat: "Blood Tests", name: "Vitamin D3 (25-OH)" },
+      { cat: "Blood Tests", name: "Serum Calcium" },
+      { cat: "Blood Tests", name: "Serum Electrolytes (Na, K, Cl)" },
+      { cat: "Blood Tests", name: "Uric Acid" },
+      { cat: "Blood Tests", name: "Urine Routine & Microscopy" },
+      { cat: "Blood Tests", name: "Stool Routine & Microscopy" },
+      { cat: "Blood Tests", name: "Blood Group & Rh Typing" },
+      { cat: "Blood Tests", name: "Iron Studies / Serum Ferritin" },
+      { cat: "Blood Tests", name: "Sr. Creatinine & Blood Urea" },
+      { cat: "Blood Tests", name: "SGOT / SGPT / Bilirubin" },
+      { cat: "Blood Tests", name: "PT / INR" },
+      // USG / Sonography
+      { cat: "USG / Sonography", name: "USG Abdomen & Pelvis" },
+      { cat: "USG / Sonography", name: "USG KUB" },
+      { cat: "USG / Sonography", name: "USG Neck / Thyroid" },
+      { cat: "USG / Sonography", name: "USG Breast (Bilateral)" },
+      { cat: "USG / Sonography", name: "USG Obstetric / Anomaly Scan" },
+      { cat: "USG / Sonography", name: "USG Scrotum" },
+      { cat: "USG / Sonography", name: "Color Doppler (Venous / Arterial)" },
+      { cat: "USG / Sonography", name: "USG Small Parts / Soft Tissue" },
+      // X-Ray
+      { cat: "X-Ray", name: "X-Ray Chest PA View" },
+      { cat: "X-Ray", name: "X-Ray Chest AP / Lateral" },
+      { cat: "X-Ray", name: "X-Ray Knee (AP / Lateral)" },
+      { cat: "X-Ray", name: "X-Ray Lumbar Spine (AP / Lat)" },
+      { cat: "X-Ray", name: "X-Ray Cervical Spine (AP / Lat)" },
+      { cat: "X-Ray", name: "X-Ray Hand / Wrist" },
+      { cat: "X-Ray", name: "X-Ray Ankle / Foot" },
+      { cat: "X-Ray", name: "X-Ray Shoulder" },
+      { cat: "X-Ray", name: "X-Ray PNS (Paranasal Sinuses)" },
+      { cat: "X-Ray", name: "X-Ray KUB" },
+      { cat: "X-Ray", name: "X-Ray Pelvis with Both Hips" },
+      // MRI / CT Scan
+      { cat: "MRI / CT Scan", name: "MRI Brain (Plain)" },
+      { cat: "MRI / CT Scan", name: "MRI Cervical Spine" },
+      { cat: "MRI / CT Scan", name: "MRI Lumbar Spine (LS Spine)" },
+      { cat: "MRI / CT Scan", name: "MRI Knee Joint" },
+      { cat: "MRI / CT Scan", name: "MRI Shoulder Joint" },
+      { cat: "MRI / CT Scan", name: "MRI Pelvis" },
+      { cat: "MRI / CT Scan", name: "CT Brain (Plain)" },
+      { cat: "MRI / CT Scan", name: "HRCT Chest" },
+      { cat: "MRI / CT Scan", name: "CT Abdomen & Pelvis" },
+      { cat: "MRI / CT Scan", name: "CT KUB" }
+    ];
+
+    function getTestsDb() {
+      try {
+        const raw = localStorage.getItem(TESTS_KEY);
+        if (!raw) return DEFAULT_TESTS_DB.slice();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_TESTS_DB.slice();
+      } catch { return DEFAULT_TESTS_DB.slice(); }
+    }
+    function saveTestsDb(list) { localStorage.setItem(TESTS_KEY, JSON.stringify(list)); }
+
+    function initInvestigations() {
+      const cats = ["All", "Blood Tests", "USG / Sonography", "X-Ray", "MRI / CT Scan", "Other"];
+      const catEl = document.getElementById("invCatFilterChips");
+      if (catEl) {
+        catEl.innerHTML = cats.map(c =>
+          `<button type="button" class="chip-btn" style="${activeInvCat===c?'background:var(--primary);color:#fff;':''}" onclick="activeInvCat='${escapeJs(c)}'; initInvestigations();">${escapeHtml(c)}</button>`
+        ).join("");
+      }
+      renderInvChecklist();
+    }
+
+    function renderInvChecklist() {
+      const grid = document.getElementById("invCheckGrid");
+      if (!grid) return;
+      const list = getTestsDb();
+      const curText = (document.getElementById("rxInvestigations")?.value || "");
+      const filtered = activeInvCat === "All" ? list : list.filter(t => t.cat === activeInvCat);
+      grid.innerHTML = filtered.map((t) => {
+        const origIdx = list.findIndex(x => x.name === t.name && x.cat === t.cat);
+        const checked = curText.includes(t.name) ? "checked" : "";
+        return `<div style="display:flex; align-items:center; justify-content:space-between; gap:4px; background:#f5fafe; border:1px solid #d4e6f5; border-radius:6px; padding:4px 7px; font-size:11.8px;">
+          <label style="display:flex; align-items:center; gap:5px; cursor:pointer; font-weight:600; color:#122638; margin:0; flex:1;">
+            <input type="checkbox" ${checked} onchange="toggleTestInBox('${escapeJs(t.name)}', this.checked)" style="width:auto;" />
+            <span>${escapeHtml(t.name)}</span>
+          </label>
+          <button type="button" title="Delete from master list" onclick="deleteMasterTest(${origIdx})" style="border:none; background:transparent; color:#b42318; cursor:pointer; font-size:11px; padding:0 2px;">✕</button>
+        </div>`;
+      }).join("");
+    }
+
+    function toggleTestInBox(testName, isChecked) {
+      const el = document.getElementById("rxInvestigations");
+      if (!el) return;
+      let items = el.value.split(/\n|,|\|/).map(s => s.trim()).filter(Boolean);
+      if (isChecked) {
+        if (!items.includes(testName)) items.push(testName);
+      } else {
+        items = items.filter(i => i !== testName);
+      }
+      el.value = items.join("\n");
+      syncAll();
+    }
+
+    function clearSelectedTests() {
+      document.getElementById("rxInvestigations").value = "";
+      renderInvChecklist();
+      syncAll();
+    }
+
+    function toggleInvEditor() {
+      document.getElementById("invEditorBox")?.classList.toggle("hidden");
+    }
+
+    function addCustomTest() {
+      const cat = document.getElementById("newInvCat").value;
+      const name = document.getElementById("newInvName").value.trim();
+      if (!name) return;
+      const list = getTestsDb();
+      list.unshift({ cat, name });
+      saveTestsDb(list);
+      document.getElementById("newInvName").value = "";
+      activeInvCat = cat;
+      initInvestigations();
+    }
+
+    function deleteMasterTest(idx) {
+      const list = getTestsDb();
+      if (idx < 0 || idx >= list.length) return;
+      if (!confirm(`'${list[idx].name}' ही टेस्ट यादीतून काढायची का?`)) return;
+      list.splice(idx, 1);
+      saveTestsDb(list);
+      renderInvChecklist();
+    }
+
+    /* Referral Plus / Minus / Delete */
+    function adjustRefRevenue(id, delta) {
+      const list = getRefs();
+      const idx = list.findIndex(r => String(r.id) === String(id));
+      if (idx === -1) return;
+      list[idx].revenue = Math.max(0, (parseFloat(list[idx].revenue) || 0) + delta);
+      localStorage.setItem(REF_KEY, JSON.stringify(list));
+      renderRefs();
+    }
+
+    function deleteRefEntry(id) {
+      if (!confirm("ही रेफरल एन्ट्री कायमची डिलीट करायची का?")) return;
+      const list = getRefs().filter(r => String(r.id) !== String(id));
+      localStorage.setItem(REF_KEY, JSON.stringify(list));
+      renderRefs();
+    }
+
+    /* Contacts Directory & VCF / CSV Backup */
+    function getManualContacts() { try { return JSON.parse(localStorage.getItem(CONTACTS_KEY) || "[]"); } catch { return []; } }
+
+    function getAllUniqueContacts() {
+      const map = new Map();
+      const add = (name, phone, ageSex, lastDate) => {
+        const cleanPhone = String(phone || "").replace(/\D/g, "");
+        if (!cleanPhone && !name) return;
+        const key = cleanPhone || ("name:" + name.toLowerCase());
+        if (!map.has(key)) {
+          map.set(key, { name: name || "Patient", phone: cleanPhone || phone || "", ageSex: ageSex || "-", lastDate: lastDate || "-" });
+        }
+      };
+      getManualContacts().forEach(c => add(c.name, c.phone, c.ageSex, c.lastDate));
+      getVisits().forEach(v => add(v.name, v.phone, v.ageSex || "-", v.date));
+      return Array.from(map.values());
+    }
+
+    function addManualContact() {
+      const name = document.getElementById("cAddName").value.trim();
+      const phone = document.getElementById("cAddPhone").value.trim();
+      const ageSex = document.getElementById("cAddAgeSex").value.trim();
+      if (!name || !phone) { alert("कृपया नाव आणि WhatsApp नंबर भरा."); return; }
+      const list = getManualContacts();
+      list.unshift({ id: Date.now().toString(), name, phone, ageSex: ageSex || "-", lastDate: todayIso });
+      localStorage.setItem(CONTACTS_KEY, JSON.stringify(list));
+      document.getElementById("cAddName").value = "";
+      document.getElementById("cAddPhone").value = "";
+      document.getElementById("cAddAgeSex").value = "";
+      document.getElementById("contactsStatus").textContent = `✅ '${name}' कॉन्टॅक्ट्समध्ये सेव्ह झाले!`;
+      renderContactsDir();
+    }
+
+    function renderContactsDir() {
+      const tbody = document.getElementById("contactsDirBody");
+      if (!tbody) return;
+      const q = (document.getElementById("contactSearchInput")?.value || "").trim().toLowerCase();
+      let list = getAllUniqueContacts();
+      if (q) list = list.filter(c => c.name.toLowerCase().includes(q) || c.phone.includes(q));
+      tbody.innerHTML = list.length ? list.map(c => `<tr>
+        <td><strong>MMHC - ${escapeHtml(c.name)}</strong></td>
+        <td>${escapeHtml(c.phone || "-")}</td>
+        <td>${escapeHtml(c.ageSex || "-")}</td>
+        <td>${escapeHtml(c.lastDate || "-")}</td>
+        <td><button type="button" class="btn btn-wa btn-sm" onclick="openWa('${escapeJs(c.phone)}','नमस्कार ${escapeJs(c.name)}, MM Health Care मधून संपर्क साधत आहोत.')">WhatsApp</button></td>
+      </tr>`).join("") : '<tr><td colspan="5" style="text-align:center;">कॉन्टॅक्ट्स नाहीत.</td></tr>';
+    }
+
+    function downloadContactsVcf() {
+      const list = getAllUniqueContacts().filter(c => (c.phone || "").length >= 10);
+      if (!list.length) { alert("VCF बनवण्यासाठी किमान १ वैध नंबर आवश्यक आहे."); return; }
+      const vcf = list.map(c => {
+        const p = c.phone.length === 10 ? "+91" + c.phone : c.phone;
+        return [
+          "BEGIN:VCARD",
+          "VERSION:3.0",
+          `FN:MMHC - ${c.name}`,
+          `N:${c.name};MMHC;;;`,
+          `ORG:MM Health Care Clinic`,
+          `TEL;TYPE=CELL:${p}`,
+          `NOTE:Age/Sex: ${c.ageSex} | Last Visit: ${c.lastDate}`,
+          "END:VCARD"
+        ].join("\n");
+      }).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard;charset=utf-8" }));
+      a.download = `MM-Health-Care-Contacts-${todayIso}.vcf`;
+      a.click();
+      document.getElementById("contactsStatus").textContent = `✅ ${list.length} कॉन्टॅक्ट्सची VCF फाईल डाउनलोड झाली! मोबाईलमध्ये ओपन करून Import करा.`;
+    }
+
+    function downloadContactsCsv() {
+      const list = getAllUniqueContacts();
+      if (!list.length) { alert("CSV साठी डेटा उपलब्ध नाही."); return; }
+      const rows = [["Clinic Name", "Contact Name", "WhatsApp Number", "Age/Sex", "Last Visit"]];
+      list.forEach(c => rows.push(["MM Health Care", `MMHC - ${c.name}`, c.phone, c.ageSex, c.lastDate]));
+      const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
+      a.download = `MM-Health-Care-Contacts-${todayIso}.csv`;
+      a.click();
+      document.getElementById("contactsStatus").textContent = `✅ ${list.length} कॉन्टॅक्ट्सची Excel (CSV) फाईल डाउनलोड झाली!`;
+    }
+
+    /* Send PDF on WhatsApp using html2pdf.js + Web Share API (with download+WA fallback) */
+    async function sendPdfOnWhatsApp(type) {
+      let el = null;
+      let label = "Document";
+      if (type === "rx") { el = document.querySelector("#tab-rx .letterhead-sheet"); label = "Prescription"; }
+      else if (type === "slip") { el = document.querySelector("#tab-slip .cert-clean-sheet"); label = "Payment-Slip"; }
+      else if (type === "cert") { el = document.querySelector("#tab-cert .cert-clean-sheet"); label = "Certificate"; }
+      if (!el) return;
+
+      if (typeof html2pdf === "undefined") {
+        alert("PDF लायब्ररी लोड होत आहे किंवा इंटरनेट बंद आहे. कृपया PDF / Print वरून सेव्ह करून WhatsApp वर पाठवा.");
+        window.print();
+        return;
+      }
+
+      const ptName = (document.getElementById("ptName").value.trim() || "Patient").replace(/[^a-zA-Z0-9\u0900-\u097F_-]/g, "_");
+      const fileName = `MMHC_${label}_${ptName}_${document.getElementById("ptDate").value || todayIso}.pdf`;
+      const phone = document.getElementById("ptPhone").value.trim();
+
+      try {
+        const opt = {
+          margin: 6,
+          filename: fileName,
+          image: { type: "jpeg", quality: 0.96 },
+          html2canvas: { scale: 2, useCORS: true },
+          jsPDF: { unit: "mm", format: "a4", orientation: "portrait" }
+        };
+        const pdfBlob = await html2pdf().set(opt).from(el).outputPdf("blob");
+        const pdfFile = new File([pdfBlob], fileName, { type: "application/pdf" });
+
+        if (navigator.canShare && navigator.canShare({ files: [pdfFile] })) {
+          await navigator.share({
+            files: [pdfFile],
+            title: `MM Health Care - ${label}`,
+            text: `MM Health Care - ${label} (${document.getElementById("ptName").value || "Patient"})`
+          });
+          return;
+        }
+        // Fallback: Download PDF + open WhatsApp chat
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(pdfBlob);
+        a.download = fileName;
+        a.click();
+        alert(`PDF (${fileName}) डाउनलोड झाली आहे! आता WhatsApp उघडत आहे, तिथे ही डाउनलोड झालेली PDF फाईल Attach करा.`);
+        openWa(phone, `नमस्कार, MM Health Care कडून तुमचे ${label} पाठवत आहोत. (कृपया अटॅच केलेली PDF पहा)`);
+      } catch (err) {
+        console.warn("PDF share error:", err);
+        alert("PDF तयार करताना अडचण आली. कृपया PDF / Print बटण वापरून सेव्ह करा.");
+      }
+    }
+
+    initControls(); initInvestigations(); renderContactsDir(); generateGbpAiReply(); renderAssets(); renderCrm(); renderRefs(); renderFuSchedule(); renderGbpPanel(); updateFest2027(); populateFest2027Patients(); syncAll();
   
 
     // PWA installation support (works when served from HTTPS or localhost).
