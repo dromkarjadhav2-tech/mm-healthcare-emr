@@ -4,7 +4,7 @@
   "short_name": "MM Health Care",
   "description": "MM Health Care clinic EMR",
   "lang": "mr",
-  "start_url": "./index.html",
+  "start_url": "./mm-healthcare-emr-v28.html,
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
