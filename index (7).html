@@ -1,0 +1,1803 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0284c7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>MM Health Care — Complete EMR, Contacts, Fav Meds &amp; Vertical Certificates v30</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Noto+Sans+Devanagari:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0c4a6e;
+      --primary-light: #e0f2fe;
+      --accent-teal: #0d9488;
+      --accent-indigo: #4f46e5;
+      --accent-amber: #d97706;
+      --gold: #b45309;
+      --purple: #6d28d9;
+      --surface: #ffffff;
+      --soft: #f0f9ff;
+      --border: #bae6fd;
+      --text: #0f2942;
+      --muted: #475569;
+      --wa: #128c7e;
+      --wa-bright: #25d366;
+      --danger-bg: #fee2e2;
+      --danger-text: #b91c1c;
+      --bg-base: #e0f2fe;
+    }
+
+    body.dark-mode {
+      --primary: #38bdf8;
+      --primary-dark: #bae6fd;
+      --primary-light: #172a3f;
+      --accent-teal: #2dd4bf;
+      --surface: #0f1f30;
+      --soft: #15283d;
+      --border: #284b6e;
+      --text: #e6f2ff;
+      --muted: #9eb8d1;
+      --bg-base: #07111d;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.5;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(14, 165, 233, 0.20), transparent 35%),
+        radial-gradient(circle at 90% 15%, rgba(20, 184, 166, 0.18), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(99, 102, 241, 0.14), transparent 40%),
+        linear-gradient(135deg, #e0f2fe 0%, #f0fdfa 45%, #eef2ff 100%);
+      min-height: 100vh;
+      transition: background 0.25s ease, color 0.25s ease;
+    }
+    body.dark-mode {
+      background: linear-gradient(135deg, #07111d 0%, #0f1f30 50%, #111827 100%);
+    }
+
+    .app-shell { max-width: 1280px; margin: 14px auto; padding: 0 14px 56px; }
+
+    /* Top Clinic Banner */
+    .clinic-banner {
+      background: linear-gradient(125deg, #0c4a6e 0%, #0284c7 45%, #0d9488 85%, #4f46e5 100%);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 18px 22px;
+      border: 2.5px solid #fde68a;
+      box-shadow: 0 12px 30px rgba(12, 74, 110, 0.28);
+    }
+    .banner-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .brand-left { display: flex; align-items: center; gap: 14px; max-width: 820px; }
+    .logo-badge {
+      width: 68px; height: 68px; border-radius: 14px; background: #ffffff; color: #0c4a6e;
+      display: flex; align-items: center; justify-content: center; font-family: "Cinzel", serif;
+      font-weight: 800; font-size: 22px; border: 3px solid #fde68a; overflow: hidden; flex-shrink: 0;
+    }
+    .logo-badge img { width: 100%; height: 100%; object-fit: contain; padding: 3px; }
+    .clinic-title {
+      margin: 0; font-family: "Cinzel", "Noto Sans Devanagari", serif; font-size: 29px; font-weight: 800;
+      background: linear-gradient(90deg, #fffbeb 0%, #fde68a 50%, #ffffff 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .clinic-slogan {
+      font-family: "Cormorant Garamond", "Noto Sans Devanagari", serif;
+      font-style: italic; font-size: 19px; font-weight: 700; color: #e0f2fe; margin-top: 2px;
+    }
+
+    .highlight-columns-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; margin-top: 12px;
+    }
+    .hl-col {
+      border-radius: 12px; padding: 10px 13px; font-size: 12.2px; font-weight: 700;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    }
+    .hl-col-book { background: linear-gradient(135deg, #ecfdf5 0%, #a7f3d0 100%); color: #064e3b; border: 1.5px solid #10b981; }
+    .hl-col-addr { background: linear-gradient(135deg, #fefce8 0%, #fde68a 100%); color: #451a03; border: 1.5px solid #eab308; }
+    .hl-col-sun { background: linear-gradient(135deg, #f5f3ff 0%, #ddd6fe 100%); color: #4c1d95; border: 1.5px solid #8b5cf6; }
+    .hl-col-home { background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%); color: #0c4a6e; border: 1.5px solid #0284c7; }
+    .hl-col-online { background: linear-gradient(135deg, #fff1f2 0%, #fecdd3 100%); color: #881337; border: 1.5px solid #f43f5e; }
+    .hl-col strong { display: block; font-size: 12.8px; margin-bottom: 3px; }
+    .wa-phone-row { display: inline-flex; align-items: center; gap: 6px; margin-top: 2px; font-size: 15.5px; font-weight: 800; color: #064e3b; text-decoration: none; }
+    .wa-svg-badge {
+      display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px;
+      border-radius: 50%; background: #25d366; color: #ffffff; flex-shrink: 0;
+    }
+
+    .doctors-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; margin-top: 12px; }
+    .doc-card {
+      background: rgba(255,255,255,0.97); color: #0f2942; border: 1.5px solid #fde68a;
+      border-left: 5px solid #0284c7; padding: 9px 12px; border-radius: 10px; font-size: 12.2px;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .doc-profile-mini { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; border: 2px solid #0284c7; flex-shrink: 0; }
+
+    .nightly-report-box {
+      background: linear-gradient(135deg, #1e1b4b 0%, #0c4a6e 60%, #0d9488 100%);
+      color: #ffffff; border: 2px solid #fde68a; border-radius: 14px;
+      padding: 16px 20px; margin-top: 12px; box-shadow: 0 8px 20px rgba(12, 74, 110, 0.2);
+    }
+
+    .utility-strip, .global-lang-strip {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: 10px 15px; margin-top: 10px; display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12.5px;
+      box-shadow: 0 3px 10px rgba(2,132,199,0.06);
+    }
+    .global-lang-strip { border-color: var(--primary); }
+
+    .lang-btn, .theme-btn {
+      border: 1px solid #7dd3fc; background: var(--soft); color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 800; cursor: pointer;
+    }
+    .lang-btn.active { background: #0d9488; color: #ffffff; border-color: #0d9488; }
+    .theme-btn.active { background: #0284c7; color: #ffffff; border-color: #0284c7; }
+
+    .tabs { display: flex; gap: 7px; margin: 12px 0 14px; flex-wrap: wrap; }
+    .tab-btn {
+      border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+      padding: 9px 13px; border-radius: 10px; font-size: 12.4px; font-weight: 700; cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: var(--primary-light); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7 0%, #0d9488 100%);
+      color: #ffffff; border-color: transparent;
+      box-shadow: 0 4px 12px rgba(2,132,199,0.28);
+    }
+
+    .card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 18px 20px; margin-bottom: 16px; box-shadow: 0 6px 18px rgba(12,74,110,0.08);
+    }
+    .section-title {
+      margin: 0 0 12px; font-size: 17px; color: var(--primary-dark);
+      border-bottom: 2px solid var(--primary-light); padding-bottom: 7px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+    }
+
+    .grid-7 { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 9px; }
+    .grid-6 { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 9px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; }
+
+    .field { display: flex; flex-direction: column; gap: 4px; position: relative; }
+    label { font-size: 12px; font-weight: 700; color: var(--muted); }
+    input, select, textarea {
+      width: 100%; padding: 8px 10px; border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: 13.5px; font-family: inherit; color: var(--text); background: var(--soft);
+    }
+    input:focus, select:focus, textarea:focus {
+      outline: none; border-color: var(--primary); background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(2,132,199,0.16);
+    }
+    textarea { min-height: 64px; resize: vertical; }
+
+    .vitals-compartment {
+      background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 100%);
+      border: 1.5px solid #2dd4bf; border-left: 6px solid #0d9488;
+      border-radius: 12px; padding: 12px 14px; margin-top: 12px;
+    }
+
+    .quick-panel {
+      background: linear-gradient(135deg, #f8fafc 0%, #f0f9ff 100%);
+      border: 1.5px solid var(--border); border-radius: 12px; padding: 12px 14px; margin-top: 12px;
+    }
+    body.dark-mode .quick-panel { background: var(--soft); }
+    .chip-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+    .chip-btn {
+      border: 1.5px solid #7dd3fc; background: var(--surface); color: var(--text);
+      padding: 6px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .chip-btn:hover { background: var(--primary); color: #ffffff; border-color: var(--primary); }
+
+    /* Favorite Medicine Columns */
+    .fav-med-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; margin-top: 12px; }
+    .fav-med-card { border-radius: 12px; padding: 12px 14px; border: 2px solid #7dd3fc; }
+    .fav-med-card.cold { border-color: #0284c7; background: linear-gradient(135deg, #e0f2fe 0%, #f0f9ff 100%); }
+    .fav-med-card.diarrhea { border-color: #0d9488; background: linear-gradient(135deg, #ccfbf1 0%, #f0fdfa 100%); }
+    .fav-med-card.regular { border-color: #6366f1; background: linear-gradient(135deg, #e0e7ff 0%, #eef2ff 100%); }
+    .fav-med-card h4 { margin: 0 0 6px; font-size: 13.5px; color: #0c4a6e; display: flex; justify-content: space-between; align-items: center; }
+
+    .search-dropdown-list {
+      background: var(--surface); border: 1.5px solid var(--primary); border-radius: 10px;
+      padding: 6px; margin-top: 4px; box-shadow: 0 8px 22px rgba(12,74,110,0.18);
+      max-height: 310px; overflow-y: auto; z-index: 25;
+    }
+    .med-option-item {
+      padding: 7px 10px; border-radius: 7px; cursor: pointer; display: flex;
+      justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+      font-size: 12.5px; border-bottom: 1px solid var(--border);
+    }
+    .med-option-item:hover { background: var(--primary-light); }
+    .cat-tag { background: var(--primary-light); color: var(--primary-dark); border: 1px solid var(--border); padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+    .mg-tag { background: #fef3c7; color: #92400e; border: 1px solid #f59e0b; padding: 1px 7px; border-radius: 999px; font-size: 10.5px; font-weight: 800; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 7px 9px; text-align: left; font-size: 13px; vertical-align: middle; }
+    th { background: var(--primary-light); color: var(--primary-dark); font-weight: 800; }
+    td input, td select { padding: 5px 7px; font-size: 12.5px; }
+
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .btn { padding: 9px 14px; border-radius: 9px; border: none; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .btn-primary { background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; }
+    .btn-success { background: linear-gradient(135deg, #0d9488, #0f766e); color: #ffffff; }
+    .btn-wa { background: linear-gradient(135deg, #16a34a, #128c7e); color: #ffffff; }
+    .btn-gold { background: linear-gradient(135deg, #d97706, #b45309); color: #ffffff; }
+    .btn-purple { background: linear-gradient(135deg, #7c3aed, #4f46e5); color: #ffffff; }
+    .btn-install { background: linear-gradient(135deg, #059669 0%, #0284c7 100%); color: #ffffff; border: 2px solid #fde68a; }
+    .btn-secondary { background: var(--primary-light); color: var(--primary-dark); border: 1.5px solid var(--border); }
+    .btn-danger { background: var(--danger-bg); color: var(--danger-text); padding: 5px 10px; font-size: 12px; border-radius: 7px; }
+    .btn-sm { padding: 5px 10px; font-size: 12px; }
+
+    .status-msg { margin-top: 8px; font-size: 13.5px; font-weight: 700; color: #0f766e; min-height: 20px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .kpi-card { background: linear-gradient(135deg, #e0f2fe, #f0fdfa); border: 1.5px solid var(--border); border-radius: 12px; padding: 12px; }
+    .kpi-label { font-size: 11.4px; color: var(--muted); font-weight: 700; }
+    .kpi-val { font-size: 20px; font-weight: 800; color: var(--primary-dark); margin-top: 2px; }
+
+    .canvas-wrap {
+      margin-top: 14px; text-align: center; background: var(--soft);
+      border: 1.5px dashed #7dd3fc; border-radius: 12px; padding: 12px;
+    }
+    #festivalCanvas2027 { max-width: 100%; height: auto; border-radius: 10px; box-shadow: 0 6px 18px rgba(0,0,0,0.14); }
+
+    .chat-box {
+      border: 1.5px solid #7dd3fc; border-radius: 12px; background: var(--soft);
+      height: 260px; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .chat-msg { max-width: 82%; padding: 8px 12px; border-radius: 12px; font-size: 13px; line-height: 1.45; }
+    .chat-bot { background: var(--primary-light); color: var(--text); align-self: flex-start; border-bottom-left-radius: 3px; }
+    .chat-user { background: #0284c7; color: #ffffff; align-self: flex-end; border-bottom-right-radius: 3px; }
+
+    /* =========================================================================
+       MODERN COLORFUL PRESCRIPTION LETTERHEAD (Always Visible Below Form)
+       ========================================================================= */
+    .letterhead-sheet, .cert-clean-sheet {
+      border: 3px solid #0284c7;
+      border-radius: 18px;
+      padding: 0;
+      overflow: hidden;
+      background: linear-gradient(155deg, #e0f2fe 0%, #f0fdfa 38%, #eef2ff 72%, #fffbeb 100%);
+      color: #0f2942;
+      margin-top: 18px;
+      box-shadow: 0 14px 34px rgba(2, 132, 199, 0.2);
+    }
+    .lh-top-accent-bar {
+      height: 11px;
+      background: linear-gradient(90deg, #0c4a6e 0%, #0284c7 28%, #0d9488 55%, #4f46e5 82%, #f59e0b 100%);
+    }
+    .lh-inner-pad { padding: 22px 24px 24px; }
+
+    .lh-header-box {
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 52%, #0d9488 100%);
+      color: #ffffff;
+      border: 2px solid #fde68a;
+      border-radius: 15px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(12, 74, 110, 0.18);
+    }
+    .lh-top-row {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;
+      padding-bottom: 10px; border-bottom: 1.5px solid rgba(255,255,255,0.3);
+    }
+    .lh-brand-flex { display: flex; align-items: center; gap: 12px; }
+    .lh-logo-frame {
+      width: 64px; height: 64px; border-radius: 14px; background: #ffffff; color: #0c4a6e;
+      display: flex; align-items: center; justify-content: center; font-family: "Cinzel", serif;
+      font-weight: 800; font-size: 21px; border: 2.5px solid #fde68a; overflow: hidden; flex-shrink: 0;
+    }
+    .lh-logo-frame img { width: 100%; height: 100%; object-fit: contain; padding: 2px; }
+    .lh-clinic-title { font-family: "Cinzel", serif; font-size: 28px; font-weight: 800; color: #fffbeb; letter-spacing: 0.4px; }
+    .lh-clinic-mr { font-size: 15px; font-weight: 700; color: #e0f2fe; font-style: italic; font-family: "Cormorant Garamond", serif; }
+
+    .lh-doc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 10px; margin-top: 10px; }
+    .lh-doc-card {
+      background: rgba(255,255,255,0.97); color: #0f2942; border: 1.5px solid #fde68a;
+      border-left: 5px solid #0284c7; border-radius: 10px; padding: 10px 12px; font-size: 12.2px;
+    }
+    .lh-doc-card.doc-two { border-left-color: #6d28d9; }
+
+    .pt-strip {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px 12px;
+      background: linear-gradient(90deg, #dbeafe 0%, #e0f2fe 50%, #ccfbf1 100%);
+      color: #0c4a6e; border: 1.8px solid #38bdf8;
+      padding: 11px 14px; border-radius: 10px; font-size: 13.8px; margin-bottom: 10px;
+    }
+    .vitals-print-strip {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px;
+      background: linear-gradient(90deg, #d1fae5 0%, #ccfbf1 100%);
+      border: 1.8px solid #10b981; border-left: 6px solid #059669;
+      padding: 9px 14px; border-radius: 10px; font-size: 13.4px; font-weight: 700; color: #064e3b; margin-bottom: 11px;
+    }
+    .clinical-summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 10px; margin-bottom: 11px; }
+    .clinical-box {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0f2fe 100%);
+      border: 1.6px solid #818cf8; border-left: 5px solid #4f46e5;
+      border-radius: 10px; padding: 10px 14px; font-size: 14.2px; font-weight: 600; color: #0f2942;
+    }
+    .clinical-box strong { color: #3730a3; display: block; margin-bottom: 2px; }
+
+    .rx-symbol-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #0d9488 100%);
+      color: #ffffff; padding: 6px 18px; border-radius: 999px; margin: 6px 0 6px;
+      font-weight: 800; font-size: 14px; box-shadow: 0 3px 10px rgba(2,132,199,0.22);
+    }
+    .rx-symbol-badge span { font-family: "Cormorant Garamond", serif; font-size: 24px; line-height: 1; }
+
+    .letterhead-sheet table { border-radius: 10px; overflow: hidden; }
+    .letterhead-sheet th, .cert-clean-sheet th {
+      background: linear-gradient(90deg, #0284c7 0%, #0d9488 100%);
+      color: #ffffff; border-color: #7dd3fc; font-weight: 800; font-size: 14px;
+    }
+    .letterhead-sheet td, .cert-clean-sheet td {
+      border-color: #7dd3fc; color: #0f2942; background: rgba(255,255,255,0.95); font-size: 14.2px; font-weight: 600;
+    }
+
+    /* MODERN COLORFUL ADVICE BOX */
+    .advice-styled-box {
+      background: linear-gradient(135deg, #e0f2fe 0%, #ccfbf1 45%, #ede9fe 100%);
+      border: 2px solid #0284c7;
+      border-left: 8px solid #4f46e5;
+      border-radius: 14px;
+      padding: 15px 18px;
+      margin: 14px 0;
+      box-shadow: 0 5px 16px rgba(79, 70, 229, 0.12);
+    }
+    .advice-point-list {
+      margin: 8px 0 0; padding-left: 22px;
+      font-family: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+      font-size: 15.5px; font-weight: 700; color: #0f2942; line-height: 1.8;
+    }
+
+    .rx-footer-cards {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 8px;
+      margin-top: 14px; padding-top: 12px; border-top: 2px solid #38bdf8;
+    }
+    .rx-f-card { border-radius: 10px; padding: 8px 11px; font-size: 11.4px; line-height: 1.45; font-weight: 700; }
+    .rx-f-card strong { display: block; font-size: 12px; margin-bottom: 2px; }
+
+    .doc-sign-area {
+      margin-top: 18px; padding-top: 12px; border-top: 1.5px dashed #0284c7;
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px;
+    }
+    .stamp-sig-cluster { display: flex; align-items: flex-end; gap: 18px; margin-left: auto; }
+    .visual-slot { text-align: center; min-width: 118px; }
+    .visual-slot img { max-height: 62px; max-width: 135px; object-fit: contain; display: block; margin: 0 auto 4px; }
+    .sig-placeholder {
+      border: 1.5px dashed #64748b; border-radius: 8px; padding: 8px 12px;
+      font-size: 11px; color: #475569; background: rgba(255,255,255,0.8);
+    }
+
+    /* =========================================================================
+       VERTICAL 9:16 PORTRAIT FORMAT FOR ALL 3 CERTIFICATES
+       ========================================================================= */
+    .cert-vertical-wrapper { display: flex; justify-content: center; padding: 14px 0; }
+    .cert-vertical-sheet {
+      width: 100%; max-width: 440px; min-height: 760px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      border: 3px solid #0284c7; border-radius: 18px; overflow: hidden;
+      background: linear-gradient(160deg, #e0f2fe 0%, #ffffff 35%, #f0fdfa 75%, #eef2ff 100%);
+      color: #0f2942; box-shadow: 0 16px 38px rgba(2, 132, 199, 0.22);
+    }
+    .cert-vertical-sheet .lh-inner-pad {
+      flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+      padding: 24px 24px 26px;
+    }
+    .cert-vert-header {
+      text-align: center;
+      background: linear-gradient(135deg, #0c4a6e 0%, #0284c7 55%, #0d9488 100%);
+      color: #ffffff;
+      border-radius: 14px; padding: 14px 12px; margin-bottom: 16px;
+      border: 2px solid #fde68a;
+    }
+    .cert-vert-title {
+      text-align: center; display: inline-block; margin: 4px auto 10px;
+      padding: 7px 20px; background: linear-gradient(90deg, #4f46e5, #0284c7);
+      color: #ffffff; border-radius: 999px; font-size: 14.5px; font-weight: 800; letter-spacing: 0.5px;
+    }
+    .cert-towhom {
+      text-align: center; font-weight: 800; font-size: 14.5px; color: #0c4a6e;
+      text-decoration: underline; margin: 8px 0 10px; letter-spacing: 0.4px;
+    }
+    .cert-vert-body {
+      font-size: 15.8px; line-height: 1.9; color: #0f2942;
+      background: rgba(255,255,255,0.94); border: 1.8px solid #7dd3fc;
+      border-left: 6px solid #0d9488; border-radius: 12px;
+      padding: 18px 16px; margin: 8px 0;
+    }
+    .cert-vert-footer { margin-top: auto; padding-top: 18px; border-top: 1.5px dashed #0284c7; }
+    .cert-vert-clinic-meta {
+      margin-top: 14px; text-align: center; font-size: 11.8px; color: #0c4a6e;
+      background: linear-gradient(90deg, #e0f2fe, #ccfbf1);
+      padding: 10px 12px; border-radius: 10px; line-height: 1.5; font-weight: 700;
+    }
+
+    .settings-preview-box {
+      margin-top: 6px; border: 1.5px dashed #7dd3fc; border-radius: 10px; padding: 10px;
+      text-align: center; min-height: 92px; background: var(--soft); display: flex; align-items: center; justify-content: center;
+    }
+    .settings-preview-box img { max-height: 75px; max-width: 160px; object-fit: contain; }
+
+    .hidden { display: none; }
+
+    @media print {
+      body, body.dark-mode { background: #ffffff !important; color: #0f2942 !important; }
+      .app-shell { margin: 0; padding: 0; max-width: 100%; }
+      .no-print, .nightly-report-box, .utility-strip, .global-lang-strip, .tabs, .btn-row, .status-msg { display: none !important; }
+      .card { border: none; box-shadow: none; padding: 0; margin: 0; background: transparent; }
+      .letterhead-sheet, .cert-clean-sheet { border: 2.5px solid #0284c7; margin-top: 0; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .cert-vertical-sheet { max-width: 440px; min-height: 780px; margin: 0 auto; box-shadow: none; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- 10:00 PM Nightly Report Banner -->
+    <div id="nightlyReportPanel" class="nightly-report-box hidden no-print">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <strong style="color:#fde68a; font-size:15.5px;">🕙 रात्री १०:०० वाजेचा डेली रिपोर्ट / Daily 10 PM Report (IST)</strong>
+        <div style="display:flex; gap:7px;">
+          <button type="button" class="btn btn-wa btn-sm" onclick="sendNightlyReportWhatsApp()">📲 डायरेक्ट WhatsApp वर रिपोर्ट पाठवा</button>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('nightlyReportPanel').classList.add('hidden')">बंद करा</button>
+        </div>
+      </div>
+      <div id="nightlyReportBody" style="margin-top:10px; font-size:12.8px; line-height:1.6; background:rgba(255,255,255,0.1); padding:10px 13px; border-radius:10px;"></div>
+    </div>
+
+    <!-- Top Clinic Banner -->
+    <header class="clinic-banner no-print">
+      <div class="banner-top">
+        <div class="brand-left">
+          <div class="logo-badge" id="bannerLogoBox">MM</div>
+          <div>
+            <h1 class="clinic-title">MM Health Care</h1>
+            <div class="clinic-slogan">Your Trusted Care Under One Roof</div>
+          </div>
+        </div>
+        <div style="display:flex; gap:7px; flex-wrap:wrap; align-items:center;">
+          <button type="button" class="btn btn-install btn-sm" id="btnInstallApp" onclick="triggerInstallApp()">📲 Install App (Home Screen)</button>
+          <button type="button" class="theme-btn active" id="btn-theme-day" onclick="setTheme('day')">☀️ Day Mode</button>
+          <button type="button" class="theme-btn" id="btn-theme-night" onclick="setTheme('night')">🌙 Night Mode</button>
+        </div>
+      </div>
+
+      <div class="highlight-columns-grid">
+        <div class="hl-col hl-col-book">
+          <strong>📞 अपॉइंटमेंट बुक करा / Book Appointment</strong>
+          <a class="wa-phone-row" href="https://wa.me/919921830096" target="_blank">
+            <span class="wa-svg-badge">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.48 0 .12 5.36.12 11.94c0 2.1.55 4.15 1.6 5.95L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.58 0 11.94-5.36 11.94-11.94 0-3.19-1.24-6.19-3.49-8.4zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.02-1.38l-.36-.21-3.73.98.99-3.64-.24-.37a9.85 9.85 0 0 1-1.52-5.24c0-5.44 4.43-9.87 9.89-9.87 2.64 0 5.12 1.03 6.98 2.9a9.8 9.8 0 0 1 2.89 6.98c0 5.44-4.43 9.85-9.87 9.85zm5.41-7.39c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51-.17-.01-.37-.01-.57-.01-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.87 1.22 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35z"></path></svg>
+            </span>
+            <span>9921830096</span>
+          </a>
+        </div>
+        <div class="hl-col hl-col-addr">
+          <strong>📍 पत्ता / Address</strong>
+          Shop No. 3, Ground Floor, Ginny Belina Building, Wing D, Porwal Sathe Vasti Road, Porwal Road, Lohegaon, Pune - 411047
+        </div>
+        <div class="hl-col hl-col-sun">
+          <strong>🗓️ रविवार सुरू / Sunday Open</strong>
+          Full Day Open (On Appointment)
+        </div>
+        <div class="hl-col hl-col-home">
+          <strong>🏠 होम व्हिजिट / Home Visit</strong>
+          24×7 Home Visit Available (On Appointment)
+        </div>
+        <div class="hl-col hl-col-online">
+          <strong>🌐 ऑनलाईन अपॉइंटमेंट / Online</strong>
+          24×7 Online Consultation Available
+        </div>
+      </div>
+
+      <div class="doctors-box">
+        <div class="doc-card">
+          <img id="bannerProfileImg" class="doc-profile-mini hidden" alt="Profile">
+          <div>
+            <strong>Dr. Omkar Arvind Jadhav</strong><br>
+            B.A.M.S, C.G.O, C.C.H, C.S.V.D (PUNE) | REG: <strong>1-90632-A</strong><br>
+            <strong>10:00 AM – 2:00 PM &amp; 5:30 PM – 10:00 PM</strong>
+          </div>
+        </div>
+        <div class="doc-card">
+          <div>
+            <strong>Dr. Shital Omkar Jadhav</strong><br>
+            B.H.M.S, P.G.D.E.M.S | REG: <strong>73863</strong> • <strong>स्त्रीरोगतज्ञ • On Appointment</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Global Language Bar -->
+    <div class="global-lang-strip no-print">
+      <div>
+        <strong>🌐 प्रिस्क्रिप्शन व सल्ला भाषा / Language:</strong>
+        <span style="color:var(--muted);">मराठी: <strong>मराठी + EN</strong> | हिंदी: <strong>हिंदी + EN</strong> | English: <strong>English Only</strong>.</span>
+      </div>
+      <div style="display:flex; gap:6px; flex-wrap:wrap;">
+        <button type="button" class="lang-btn active" id="gl-mr" onclick="setGlobalLang('mr', this)">मराठी + EN</button>
+        <button type="button" class="lang-btn" id="gl-hi" onclick="setGlobalLang('hi', this)">हिन्दी + EN</button>
+        <button type="button" class="lang-btn" id="gl-en" onclick="setGlobalLang('en', this)">English Only</button>
+      </div>
+    </div>
+
+    <!-- Utility Bar -->
+    <div class="utility-strip no-print">
+      <div>
+        <strong>💾 बॅकअप व १०:०० PM रिपोर्ट:</strong>
+        <span style="color:var(--muted);">सर्व डेटा मोबाईल/लॅपटॉपवर सुरक्षित सेव्ह होतो; CSV/JSON/VCF बॅकअप कधीही घेता येतो.</span>
+      </div>
+      <div style="display:flex; gap:7px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-purple btn-sm" onclick="openNightlyReportNow()">🕙 10 PM Report</button>
+        <button type="button" class="btn btn-gold btn-sm" onclick="downloadHtmlCopy()">⬇️ Download index.html</button>
+        <button type="button" class="btn btn-success btn-sm" onclick="exportMonthlyBackup()">💾 Full Backup (JSON)</button>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="document.getElementById('importBackupInput').click()">⬆️ Restore</button>
+        <input type="file" id="importBackupInput" accept=".json" class="hidden" onchange="importBackupJson(this)">
+      </div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <nav class="tabs no-print">
+      <button type="button" class="tab-btn active" id="btn-tab-rx" onclick="switchTab('rx', this)">प्रिस्क्रिप्शन / Rx</button>
+      <button type="button" class="tab-btn" id="btn-tab-contacts" onclick="switchTab('contacts', this)">📇 Contacts &amp; Backup</button>
+      <button type="button" class="tab-btn" id="btn-tab-followupreview" onclick="switchTab('followupreview', this)">🔔 Follow-up &amp; Review</button>
+      <button type="button" class="tab-btn" id="btn-tab-gbp" onclick="switchTab('gbp', this)">⭐ Google Business</button>
+      <button type="button" class="tab-btn" id="btn-tab-festivals2027" onclick="switchTab('festivals2027', this)">🎊 2027 Festivals</button>
+      <button type="button" class="tab-btn" id="btn-tab-slip" onclick="switchTab('slip', this)">🧾 Payment Slip</button>
+      <button type="button" class="tab-btn" id="btn-tab-cert" onclick="switchTab('cert', this)">📄 Certificates (3 Vertical)</button>
+      <button type="button" class="tab-btn" id="btn-tab-referral" onclick="switchTab('referral', this)">🏥 Referral &amp; Revenue</button>
+      <button type="button" class="tab-btn" id="btn-tab-crm" onclick="switchTab('crm', this)">📊 CRM &amp; Register</button>
+      <button type="button" class="tab-btn" id="btn-tab-studio" onclick="switchTab('studio', this)">🚀 2027 Plan &amp; Bot</button>
+      <button type="button" class="tab-btn" id="btn-tab-settings" onclick="switchTab('settings', this)">⚙️ Settings</button>
+    </nav>
+
+    <!-- Shared Patient Bar -->
+    <section class="card no-print">
+      <div class="grid-7">
+        <div class="field"><label for="ptName">नाव / Name</label><input id="ptName" type="text" placeholder="Rajesh Patil" oninput="syncAll()"></div>
+        <div class="field"><label for="ptPhone">WhatsApp नंबर</label><input id="ptPhone" type="tel" placeholder="9822012345" oninput="syncFollowupReviewBox()"></div>
+        <div class="field"><label for="ptAgeSex">वय / लिंग</label><input id="ptAgeSex" type="text" placeholder="34 Yrs / Male" oninput="syncAll()"></div>
+        <div class="field"><label for="ptDate">तारीख / Date</label><input id="ptDate" type="date" oninput="syncAll()"></div>
+        <div class="field"><label for="ptTime">वेळ / Time (IST)</label><input id="ptTime" type="time" oninput="syncAll()"></div>
+        <div class="field">
+          <label for="ptSession">सत्र / Session</label>
+          <select id="ptSession" onchange="syncAll()"><option value="Morning">Morning</option><option value="Evening">Evening</option></select>
+        </div>
+        <div class="field"><label for="ptFee">फी / Fee (₹)</label><input id="ptFee" type="number" placeholder="300" oninput="syncAll()"></div>
+      </div>
+
+      <div class="vitals-compartment">
+        <div style="font-size:13px; font-weight:800; color:#0f766e; margin-bottom:6px;">💓 व्हायटल्स / Vitals (BP, Pulse, SpO₂, Temp, RR, Weight)</div>
+        <div class="grid-6">
+          <div class="field"><label for="vBP">BP</label><input id="vBP" type="text" placeholder="120/80" oninput="syncAll()"></div>
+          <div class="field"><label for="vPulse">Pulse</label><input id="vPulse" type="text" placeholder="78/min" oninput="syncAll()"></div>
+          <div class="field"><label for="vSpo2">SpO₂</label><input id="vSpo2" type="text" placeholder="98%" oninput="syncAll()"></div>
+          <div class="field"><label for="vTemp">Temp</label><input id="vTemp" type="text" placeholder="98.6°F" oninput="syncAll()"></div>
+          <div class="field"><label for="vRR">RR</label><input id="vRR" type="text" placeholder="18/min" oninput="syncAll()"></div>
+          <div class="field"><label for="vWeight">Weight</label><input id="vWeight" type="text" placeholder="68 kg" oninput="syncAll()"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: PRESCRIPTION -->
+    <section id="tab-rx" class="card">
+      <div class="no-print">
+        <h2 class="section-title">प्रिस्क्रिप्शन तयार करा / Create Prescription</h2>
+
+        <div class="quick-panel">
+          <strong style="color:var(--primary-dark); font-size:13px;">🤒 कॉमन सिम्टम्स / Common Symptoms:</strong>
+          <div class="chip-grid" id="symptomsQuickChips"></div>
+        </div>
+
+        <div class="quick-panel">
+          <strong style="color:var(--primary-dark); font-size:13px;">🩺 रेडीमेड डायग्नोसिस / Ready Diagnosis:</strong>
+          <div class="chip-grid" id="diagQuickChips"></div>
+        </div>
+
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="field"><label for="rxComplaints">सिम्टम्स / Complaints</label><textarea id="rxComplaints" oninput="syncAll()"></textarea></div>
+          <div class="field"><label for="rxDiagnosis">निदान / Diagnosis</label><textarea id="rxDiagnosis" oninput="syncAll()"></textarea></div>
+        </div>
+
+        <h3 style="margin:16px 0 6px; font-size:15px; color:var(--primary-dark);">⭐ माझे फेवरेट व रेग्युलर मेडिसिन कॉलम्स (क्लिक करून जोडा व खालील टेबलमध्ये डोस/वेळ एडिट करा)</h3>
+        <div class="fav-med-grid">
+          <div class="fav-med-card cold">
+            <h4><span>🤧 Common Cold / सर्दी-खोकला</span><button type="button" class="btn btn-primary btn-sm" onclick="addFavMedRow('cold')">+ All</button></h4>
+            <div class="chip-grid" id="favColdChips"></div>
+            <div style="margin-top:8px; display:flex; gap:5px;">
+              <input id="favColdInput" type="text" placeholder="औषधाचे नाव टाका..." style="font-size:12px; padding:5px 8px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="saveFavMed('cold')">Save</button>
+            </div>
+          </div>
+          <div class="fav-med-card diarrhea">
+            <h4><span>💧 Diarrhea / जुलाब व उलटी</span><button type="button" class="btn btn-success btn-sm" onclick="addFavMedRow('diarrhea')">+ All</button></h4>
+            <div class="chip-grid" id="favDiarrheaChips"></div>
+            <div style="margin-top:8px; display:flex; gap:5px;">
+              <input id="favDiarrheaInput" type="text" placeholder="औषधाचे नाव टाका..." style="font-size:12px; padding:5px 8px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="saveFavMed('diarrhea')">Save</button>
+            </div>
+          </div>
+          <div class="fav-med-card regular">
+            <h4><span>⭐ Regular / Favorite Meds</span><button type="button" class="btn btn-purple btn-sm" onclick="addFavMedRow('regular')">+ All</button></h4>
+            <div class="chip-grid" id="favRegularChips"></div>
+            <div style="margin-top:8px; display:flex; gap:5px;">
+              <input id="favRegularInput" type="text" placeholder="औषधाचे नाव टाका..." style="font-size:12px; padding:5px 8px;">
+              <button type="button" class="btn btn-secondary btn-sm" onclick="saveFavMed('regular')">Save</button>
+            </div>
+          </div>
+        </div>
+
+        <h3 style="margin:14px 0 6px; font-size:15px; color:var(--primary-dark);">💊 सर्व औषध लिस्ट (OD, BD, TDS, QID — जेवणानंतर व जेवणाआधी, आणि सिरप ml मध्ये)</h3>
+        <div class="chip-grid" id="medQuickCatChips"></div>
+
+        <div class="grid-4" style="margin-top:8px;">
+          <div class="field">
+            <label for="medName">औषध शोधा / Search Medicine</label>
+            <input id="medName" type="text" placeholder="Zerodol-MR, Ultracet, Syrup, IV..." oninput="renderSearchDropdown()" onfocus="renderSearchDropdown()">
+            <div id="medSearchDropdown" class="search-dropdown-list hidden"></div>
+          </div>
+          <div class="field">
+            <label for="medQtyDose">प्रमाण / Qty (Tab / Syrup ml)</label>
+            <select id="medQtyDose"></select>
+          </div>
+          <div class="field">
+            <label for="medTimingMeal">कसे घ्यायचे / Timing (OD/BD/TDS/QID)</label>
+            <select id="medTimingMeal"></select>
+          </div>
+          <div class="field">
+            <label for="medDuration">किती दिवस / Duration</label>
+            <select id="medDuration"></select>
+          </div>
+        </div>
+
+        <div class="btn-row"><button type="button" class="btn btn-primary" onclick="addMedicineFromInputs()">+ Add Medicine</button></div>
+
+        <div style="font-size:12px; color:var(--primary-dark); font-weight:700; margin-top:8px;">
+          💡 टीप: औषध जोडल्यानंतर (फेवरेट किंवा इतर) खालील टेबलमध्ये तुम्ही <strong>डोस (ml/Tab), वेळ (OD/BD/TDS/QID — जेवणानंतर/आधी) आणि दिवस</strong> कधीही डायरेक्ट एडिट करू शकता!
+        </div>
+        <table>
+          <thead><tr><th>Medicine / IV / Injection / Syrup</th><th style="width:130px;">Qty / ml</th><th style="width:280px;">Timing (OD/BD/TDS/QID)</th><th style="width:140px;">Duration</th><th style="width:80px;">Action</th></tr></thead>
+          <tbody id="medInputBody"></tbody>
+        </table>
+
+        <div class="quick-panel">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <strong style="color:var(--primary-dark); font-size:13px;" id="lblQuickAdv">✨ विस्तृत सल्ले / Rich Advice (क्लिक करून जोडा):</strong>
+            <button type="button" class="btn btn-secondary btn-sm" id="btnAddCommonAdv" onclick="addCommonAdvicePack()">+ सामान्य ५ सल्ले एकत्र जोडा</button>
+          </div>
+          <div class="chip-grid" id="adviceQuickChips"></div>
+        </div>
+        <div class="field" style="margin-top:8px;"><textarea id="rxAdvice" rows="3" oninput="syncAll()" placeholder="येथे सल्ले क्लिक करा किंवा स्वतः लिहा..."></textarea></div>
+
+        <div class="btn-row">
+          <button type="button" class="btn btn-success" onclick="saveVisitRecord(true)">💾 Save Record + Auto Contact &amp; Next</button>
+          <button type="button" class="btn btn-wa" onclick="sendPrescriptionWhatsApp()">📲 Send Rx (Normal WhatsApp Text)</button>
+          <button type="button" class="btn btn-primary" onclick="printPrescriptionPdf()">📄 Share / Save Rx as PDF</button>
+          <button type="button" class="btn btn-secondary" onclick="resetForNextPatient(true)">🔄 Clear / Next Patient</button>
+        </div>
+        <div class="status-msg" id="saveStatus"></div>
+      </div>
+
+      <!-- LIVE MODERN COLORFUL PRESCRIPTION LETTERHEAD (Always Visible) -->
+      <div id="rxLetterheadPreview" class="letterhead-sheet">
+        <div class="lh-top-accent-bar"></div>
+        <div class="lh-inner-pad">
+          <div class="lh-header-box">
+            <div class="lh-top-row">
+              <div class="lh-brand-flex">
+                <div class="lh-logo-frame" id="rxLogoSlot">MM</div>
+                <div>
+                  <div class="lh-clinic-title">MM Health Care</div>
+                  <div class="lh-clinic-mr">Your Trusted Care Under One Roof</div>
+                </div>
+              </div>
+              <div style="text-align:right; color:#ffffff; font-weight:800; font-size:13px;">
+                <div id="rxHeadBookLbl">अपॉइंटमेंट बुक करा / Book Appointment</div>
+                <div style="font-size:19px; color:#fde68a; margin-top:2px;">📞 / 💬 9921830096</div>
+              </div>
+            </div>
+            <div class="lh-doc-grid">
+              <div class="lh-doc-card">
+                <strong style="font-size:13.5px; color:#0c4a6e;">Dr. Omkar Arvind Jadhav</strong><br>
+                B.A.M.S, C.G.O, C.C.H, C.S.V.D (PUNE) | REG: <strong>1-90632-A</strong><br>
+                <span style="color:#0d9488; font-weight:700;">10:00 AM – 2:00 PM &amp; 5:30 PM – 10:00 PM</span>
+              </div>
+              <div class="lh-doc-card doc-two">
+                <strong style="font-size:13.5px; color:#6d28d9;">Dr. Shital Omkar Jadhav</strong><br>
+                B.H.M.S, P.G.D.E.M.S | REG: <strong>73863</strong><br>
+                <span id="rxDoc2Sub" style="color:#0284c7; font-weight:700;">स्त्रीरोगतज्ञ / Gynecologist • On Appointment</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-strip">
+            <div><strong id="rxLblName">नाव / Name:</strong> <span id="prevRxName">—</span></div>
+            <div><strong id="rxLblAge">वय-लिंग / Age-Sex:</strong> <span id="prevRxAgeSex">—</span></div>
+            <div><strong id="rxLblDate">तारीख / Date:</strong> <span id="prevRxDate">—</span></div>
+            <div><strong id="rxLblTime">वेळ / Time (IST):</strong> <span id="prevRxTime">—</span></div>
+            <div><strong id="rxLblSess">सत्र / Session:</strong> <span id="prevRxSession">Morning</span></div>
+          </div>
+
+          <div class="vitals-print-strip">
+            <span><strong>BP:</strong> <span id="prevBP">—</span></span>
+            <span><strong>Pulse:</strong> <span id="prevPulse">—</span></span>
+            <span><strong>SpO₂:</strong> <span id="prevSpo2">—</span></span>
+            <span><strong>Temp:</strong> <span id="prevTemp">—</span></span>
+            <span><strong>RR:</strong> <span id="prevRR">—</span></span>
+            <span><strong>Wt:</strong> <span id="prevWt">—</span></span>
+          </div>
+
+          <div class="clinical-summary-grid">
+            <div class="clinical-box"><strong id="rxLblComp">सिम्टम्स / Symptoms:</strong><div id="prevRxComplaints">—</div></div>
+            <div class="clinical-box"><strong id="rxLblDiag">निदान / Diagnosis:</strong><div id="prevRxDiagnosis">—</div></div>
+          </div>
+
+          <div class="rx-symbol-badge"><span>℞</span> PRESCRIPTION</div>
+          <table>
+            <thead><tr><th style="width:40px;">#</th><th id="rxThMed">औषध / Medicine</th><th id="rxThQty">प्रमाण / Qty</th><th id="rxThHow">वेळ / Timing</th><th id="rxThDur">दिवस / Duration</th></tr></thead>
+            <tbody id="prevMedBody"><tr><td colspan="5" style="text-align:center; color:#475569;">—</td></tr></tbody>
+          </table>
+
+          <div class="advice-styled-box">
+            <div id="rxLblAdvTitle" style="font-weight:800; color:#4f46e5; font-size:15.5px;">✨ सल्ला / Advice</div>
+            <ul class="advice-point-list" id="prevRxAdvicePoints"><li>—</li></ul>
+          </div>
+
+          <div class="rx-footer-cards">
+            <div class="rx-f-card hl-col-book"><strong>📞 अपॉइंटमेंट / Book Appointment</strong>Call / WhatsApp: 9921830096</div>
+            <div class="rx-f-card hl-col-addr"><strong>📍 पत्ता / Address</strong>Shop No. 3, Ginny Belina Building, Wing D, Porwal Sathe Vasti Road, Lohegaon, Pune - 411047</div>
+            <div class="rx-f-card hl-col-sun"><strong>🗓️ रविवार सुरू / Sunday Open</strong>पूर्ण दिवस सुरू / Full Day Open</div>
+            <div class="rx-f-card hl-col-home"><strong>🏠 होम व्हिजिट / Home Visit</strong>24×7 उपलब्ध / Available</div>
+            <div class="rx-f-card hl-col-online"><strong>🌐 ऑनलाईन / Online Appointment</strong>24×7 ऑनलाईन सल्ला / Consultation</div>
+          </div>
+
+          <div class="doc-sign-area">
+            <div style="font-size:12.5px; color:#334155;"><strong>MM Health Care</strong> • Your Trusted Care Under One Roof</div>
+            <div class="stamp-sig-cluster">
+              <div class="visual-slot" id="rxStampSlot"><div class="sig-placeholder">Stamp / शिक्का</div></div>
+              <div class="visual-slot"><div id="rxSigVisual"><div class="sig-placeholder">Signature / सही</div></div><div style="font-size:12.5px; font-weight:800; color:#0c4a6e;">Dr. Omkar Arvind Jadhav (1-90632-A)</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: CONTACTS & BACKUP -->
+    <section id="tab-contacts" class="card hidden no-print">
+      <h2 class="section-title">📇 पेशंट कॉन्टॅक्ट्स व बॅकअप (WhatsApp Group: "MM Health Care")</h2>
+      <p style="font-size:13.5px; color:var(--muted); margin-top:0;">
+        प्रिस्क्रिप्शन सेव्ह किंवा WhatsApp वर शेअर केल्यानंतर पेशंटचे नाव आणि नंबर <strong>आपोआप येथे अपडेट होतात</strong>. येथून तुम्ही VCF फाईल डाउनलोड करून फोन कॉन्टॅक्ट्समध्ये सेव्ह व शेअर करू शकता.
+      </p>
+      <div class="quick-panel" style="margin-top:0;">
+        <div class="grid-4" style="margin-top:4px;">
+          <div class="field"><label for="cntName">पेशंटचे नाव / Name</label><input id="cntName" type="text" placeholder="उदा. राजेश पाटील"></div>
+          <div class="field"><label for="cntPhone">WhatsApp नंबर</label><input id="cntPhone" type="tel" placeholder="उदा. 9822012345"></div>
+          <div class="field"><label for="cntDate">शेवटची भेट / Last Visit Date</label><input id="cntDate" type="date"></div>
+          <div class="field"><label for="cntNote">नोंद / Note</label><input id="cntNote" type="text" placeholder="Old Patient / VIP"></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-success" onclick="addManualContact()">💾 कॉन्टॅक्ट सेव्ह करा</button>
+          <button type="button" class="btn btn-primary" onclick="exportContactsVcf()">📱 Phone साठी VCF डाउनलोड करा</button>
+          <button type="button" class="btn btn-gold" onclick="exportContactsCsv()">📊 Excel (CSV) बॅकअप</button>
+          <button type="button" class="btn btn-secondary" onclick="exportContactsJson()">💾 JSON बॅकअप</button>
+        </div>
+        <div class="status-msg" id="cntStatus"></div>
+      </div>
+      <div class="kpi-grid" style="margin-top:14px;">
+        <div class="kpi-card"><div class="kpi-label">एकूण सेव्ह केलेले कॉन्टॅक्ट्स</div><div class="kpi-val" id="cntTotalCount">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">WhatsApp Ready नंबर्स</div><div class="kpi-val" id="cntWaCount">0</div></div>
+      </div>
+      <table>
+        <thead><tr><th>नाव / Name</th><th>WhatsApp नंबर</th><th>शेवटची भेट</th><th>नोंद</th><th>कृती</th></tr></thead>
+        <tbody id="contactsTableBody"></tbody>
+      </table>
+    </section>
+
+    <!-- TAB 3: FOLLOW-UP & REVIEW -->
+    <section id="tab-followupreview" class="card hidden no-print">
+      <h2 class="section-title">🔔 फॉलो-अप आणि Google रिव्ह्यू लिंक</h2>
+      <div class="grid-4">
+        <div class="field"><label for="fuDayOffset">किती दिवसांनी फॉलो-अप?</label><select id="fuDayOffset" onchange="syncFollowupReviewBox()"><option value="2">2 Days</option><option value="3" selected="">3 Days</option><option value="5">5 Days</option><option value="7">7 Days</option></select></div>
+        <div class="field"><label for="fuDueDate">फॉलो-अप तारीख</label><input id="fuDueDate" type="date" oninput="syncFollowupReviewBox()"></div>
+        <div class="field"><label for="gbpReviewLinkInput">Google Business Review Link</label><input id="gbpReviewLinkInput" type="url" placeholder="https://g.page/r/..." oninput="saveGbpLinkAndSync()"></div>
+        <div class="field"><label for="fuReviewPhone">पेशंट WhatsApp नंबर</label><input id="fuReviewPhone" type="tel" placeholder="9822012345"></div>
+      </div>
+      <div class="grid-2" style="margin-top:12px;">
+        <div class="field">
+          <label for="fuOnlyMessageBox">१. फक्त फॉलो-अप मेसेज</label>
+          <textarea id="fuOnlyMessageBox" rows="4"></textarea>
+          <button type="button" class="btn btn-primary btn-sm" style="margin-top:6px; align-self:flex-start;" onclick="sendFollowupOnlyWa()">📲 Follow-up WhatsApp पाठवा</button>
+        </div>
+        <div class="field">
+          <label for="revOnlyMessageBox">२. फक्त Google रिव्ह्यू मेसेज</label>
+          <textarea id="revOnlyMessageBox" rows="4"></textarea>
+          <button type="button" class="btn btn-gold btn-sm" style="margin-top:6px; align-self:flex-start;" onclick="sendReviewOnlyWa()">⭐ Review Link पाठवा</button>
+        </div>
+      </div>
+      <div class="field" style="margin-top:12px;"><label for="fuReviewMessageBox">३. एकत्रित मेसेज</label><textarea id="fuReviewMessageBox" rows="4"></textarea></div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-success" onclick="saveFollowupSchedule()">💾 शेड्यूल सेव्ह करा</button>
+        <button type="button" class="btn btn-wa" onclick="sendFollowupAndReviewWhatsApp()">📲 दोन्ही एकत्र WhatsApp वर पाठवा</button>
+      </div>
+      <div class="status-msg" id="fuRevStatus"></div>
+      <table><thead><tr><th>Follow-up Date</th><th>Patient &amp; Mobile</th><th>Days</th><th>Action</th></tr></thead><tbody id="fuScheduleBody"></tbody></table>
+    </section>
+
+    <!-- TAB 4: GBP -->
+    <section id="tab-gbp" class="card hidden no-print">
+      <h2 class="section-title">⭐ Google Business Profile Connect &amp; Review AI</h2>
+      <div class="quick-panel" style="margin-top:0;">
+        <div class="grid-3">
+          <div class="field"><label for="gbpProfileNameInput">Profile / Clinic Name</label><input id="gbpProfileNameInput" type="text" placeholder="MM Health Care"></div>
+          <div class="field"><label for="gbpProfileUrlInput">Profile / Maps URL</label><input id="gbpProfileUrlInput" type="url" placeholder="https://maps.google.com/..."></div>
+          <div class="field"><label for="gbpProfileReviewUrlInput">Direct Review URL</label><input id="gbpProfileReviewUrlInput" type="url" placeholder="https://g.page/r/.../review"></div>
+        </div>
+        <div class="btn-row"><button type="button" class="btn btn-success btn-sm" onclick="connectGbpProfile()">+ Connect Profile</button></div>
+        <div class="status-msg" id="gbpConnectStatus"></div>
+        <table><thead><tr><th>Profile</th><th>Maps</th><th>Review</th><th>Action</th></tr></thead><tbody id="connectedGbpProfilesBody"></tbody></table>
+      </div>
+      <div class="kpi-grid" style="margin-top:14px;">
+        <div class="kpi-card"><div class="kpi-label">Profiles</div><div class="kpi-val" id="gbpStatProfiles">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Visits</div><div class="kpi-val" id="gbpStatVisits">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Repeat Patients</div><div class="kpi-val" id="gbpStatRepeat">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Saved Replies</div><div class="kpi-val" id="gbpStatReviews">0</div></div>
+      </div>
+      <div class="grid-2">
+        <div class="field"><label for="gbpIncomingReview">Patient Review</label><textarea id="gbpIncomingReview" rows="4"></textarea></div>
+        <div class="field">
+          <label for="gbpReviewSentiment">Sentiment</label>
+          <select id="gbpReviewSentiment" onchange="generateGbpAiReply()"><option value="positive">Positive (5-Star)</option><option value="negative">Negative (Service Recovery)</option></select>
+          <div class="btn-row" style="margin-top:8px;">
+            <button type="button" class="btn btn-success btn-sm" onclick="generateGbpAiReply()">✨ Generate AI Reply</button>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="saveAndCopyGbpReply()">📋 Save &amp; Copy</button>
+          </div>
+        </div>
+      </div>
+      <div class="field" style="margin-top:10px;"><label for="gbpGeneratedReply">Generated Reply</label><textarea id="gbpGeneratedReply" rows="4"></textarea></div>
+      <div class="status-msg" id="gbpAiStatus"></div>
+      <table><thead><tr><th>Date</th><th>Type</th><th>Review</th><th>Reply</th></tr></thead><tbody id="gbpReviewLogBody"></tbody></table>
+    </section>
+
+    <!-- TAB 5: 2027 FESTIVALS -->
+    <section id="tab-festivals2027" class="card hidden no-print">
+      <h2 class="section-title">🎊 2027 Festival Posts &amp; Image Generator</h2>
+      <div class="grid-4">
+        <div class="field"><label for="fest2027Select">Festival</label><select id="fest2027Select" onchange="updateFest2027()"><option value="makarsankranti2027">Makar Sankranti 2027</option><option value="shivratri2027">Maha Shivratri 2027</option><option value="holi2027">Holi 2027</option><option value="gudipadwa2027">Gudi Padwa 2027</option><option value="eid2027">Eid Mubarak 2027</option><option value="ganesh2027">Ganeshotsav 2027</option><option value="dasara2027">Dussehra 2027</option><option value="diwali2027">Diwali 2027</option></select></div>
+        <div class="field"><label for="fest2027Lang">Language</label><select id="fest2027Lang" onchange="updateFest2027()"><option value="mr">मराठी + EN</option><option value="hi">हिन्दी + EN</option><option value="en">English Only</option></select></div>
+        <div class="field"><label for="fest2027PatientSelect">Select Saved Patient</label><select id="fest2027PatientSelect" onchange="if(this.value) document.getElementById('fest2027Phone').value = this.value;"></select></div>
+        <div class="field"><label for="fest2027Phone">Patient WhatsApp No.</label><input id="fest2027Phone" type="tel" placeholder="9822012345"></div>
+      </div>
+      <div class="canvas-wrap"><canvas id="festivalCanvas2027" width="900" height="520"></canvas></div>
+      <div class="field" style="margin-top:12px;"><label for="fest2027Msg">Message</label><textarea id="fest2027Msg" rows="4"></textarea></div>
+      <div class="btn-row" style="justify-content:center;">
+        <button type="button" class="btn btn-gold" onclick="downloadFest2027Image()">⬇️ Download Image (PNG)</button>
+        <button type="button" class="btn btn-wa" onclick="sendFest2027WhatsApp()">📲 Send on WhatsApp</button>
+      </div>
+    </section>
+
+    <!-- TAB 6: PAYMENT SLIP -->
+    <section id="tab-slip" class="card hidden">
+      <div class="no-print">
+        <h2 class="section-title">🧾 Payment Slip</h2>
+        <div class="grid-4">
+          <div class="field"><label for="slipLangSelect">Language</label><select id="slipLangSelect" onchange="syncAll()"><option value="mr">मराठी + EN</option><option value="hi">हिन्दी + EN</option><option value="en">English Only</option></select></div>
+          <div class="field"><label for="slipNo">Slip No.</label><input id="slipNo" type="text" value="MM-2026-001" oninput="syncAll()"></div>
+          <div class="field"><label for="slipService">Particulars</label><input id="slipService" type="text" value="Consultation &amp; Care" oninput="syncAll()"></div>
+          <div class="field"><label for="slipAmount">Amount (₹)</label><input id="slipAmount" type="text" placeholder="300" oninput="syncAll()"></div>
+        </div>
+        <div class="btn-row"><button type="button" class="btn btn-primary" onclick="window.print()">📄 Slip PDF / Print</button><button type="button" class="btn btn-wa" onclick="sendSlipWhatsApp()">📲 Send on WhatsApp</button></div>
+      </div>
+      <div class="cert-clean-sheet">
+        <div class="lh-top-accent-bar"></div>
+        <div class="lh-inner-pad">
+          <h2 style="text-align:center; color:#0c4a6e; margin:0 0 2px;">MM Health Care</h2>
+          <div style="text-align:center; font-style:italic; font-size:13.5px; color:#0d9488; margin-bottom:10px;">Your Trusted Care Under One Roof</div>
+          <h3 style="text-align:center; text-decoration:underline; color:#0284c7;">PAYMENT SLIP</h3>
+          <div class="pt-strip">
+            <div><strong>Slip No.:</strong> <span id="prevSlipNo">MM-2026-001</span></div>
+            <div><strong>Patient Name:</strong> <span id="prevSlipName">—</span></div>
+            <div><strong>Date &amp; Time (IST):</strong> <span id="prevSlipDate">—</span></div>
+          </div>
+          <table><thead><tr><th>Particulars</th><th style="width:150px;">Amount (₹)</th></tr></thead><tbody><tr><td id="prevSlipSrv">Consultation &amp; Care</td><td><strong id="prevSlipAmt">—</strong></td></tr></tbody></table>
+          <div class="doc-sign-area"><div style="font-size:12.5px; color:#475569;">Thank you!</div><div class="stamp-sig-cluster"><div class="visual-slot" id="slipStampSlot"><div class="sig-placeholder">Stamp / शिक्का</div></div><div class="visual-slot"><div id="slipSigVisual"><div class="sig-placeholder">Signature / सही</div></div><div style="font-size:12px; font-weight:800;">Dr. Omkar Arvind Jadhav (1-90632-A)</div></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 7: ALL 3 CERTIFICATES (VERTICAL 9:16 PORTRAIT FORMAT) -->
+    <section id="tab-cert" class="card hidden">
+      <div class="no-print">
+        <h2 class="section-title">📄 सर्व ३ सर्टिफिकेट्स — Vertical (9:16 Portrait) Format</h2>
+        <div class="btn-row" style="margin-top:0; margin-bottom:10px;">
+          <button type="button" class="btn btn-primary btn-sm" onclick="selectCertType('illness')">1️⃣ Illness Certificate</button>
+          <button type="button" class="btn btn-success btn-sm" onclick="selectCertType('fitness')">2️⃣ Fitness Certificate</button>
+          <button type="button" class="btn btn-purple btn-sm" onclick="selectCertType('leave')">3️⃣ Leave Certificate</button>
+        </div>
+        <div class="grid-4">
+          <div class="field">
+            <label for="certSelect">Certificate Type</label>
+            <select id="certSelect" onchange="syncAll()">
+              <option value="illness">Illness Certificate (आजारी सर्टिफिकेट)</option>
+              <option value="fitness">Fitness Certificate (फिटनेस सर्टिफिकेट)</option>
+              <option value="leave">Leave Certificate (रजा सर्टिफिकेट)</option>
+            </select>
+          </div>
+          <div class="field"><label for="cFromDate">From Date</label><input id="cFromDate" type="date" oninput="syncAll()"></div>
+          <div class="field"><label for="cToDate">To Date</label><input id="cToDate" type="date" oninput="syncAll()"></div>
+          <div class="field"><label for="cCondition">Condition / Diagnosis / Reason</label><input id="cCondition" type="text" placeholder="Acute Viral Fever" oninput="syncAll()"></div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" onclick="window.print()">📄 PDF / Print (Vertical)</button>
+          <button type="button" class="btn btn-wa" onclick="sendCertificateWhatsApp()">📲 Send on WhatsApp</button>
+          <button type="button" class="btn btn-secondary" onclick="switchTab('settings', document.getElementById('btn-tab-settings'))">✍️ Edit Stamp / Sign</button>
+        </div>
+      </div>
+
+      <div class="cert-vertical-wrapper">
+        <div class="cert-vertical-sheet">
+          <div class="lh-top-accent-bar"></div>
+          <div class="lh-inner-pad">
+            <div>
+              <div class="cert-vert-header">
+                <div style="font-family:'Cinzel',serif; font-size:24px; font-weight:800; color:#fffbeb;">MM Health Care</div>
+                <div style="font-family:'Cormorant Garamond',serif; font-style:italic; font-size:15px; font-weight:700; color:#e0f2fe; margin-top:2px;">Your Trusted Care Under One Roof</div>
+                <div style="font-size:11.8px; color:#f0f9ff; font-weight:700; margin-top:5px;">
+                  Dr. Omkar Arvind Jadhav (REG: 1-90632-A)<br>
+                  Dr. Shital Omkar Jadhav (REG: 73863)
+                </div>
+              </div>
+
+              <div style="text-align:center;">
+                <div id="certHeadingText" class="cert-vert-title">ILLNESS CERTIFICATE</div>
+              </div>
+              <div class="cert-towhom">TO WHOMSOEVER IT MAY CONCERN</div>
+
+              <div id="certFormatParagraph" class="cert-vert-body"></div>
+            </div>
+
+            <div class="cert-vert-footer">
+              <div style="font-size:12.8px; font-weight:700; color:#334155; margin-bottom:14px;">
+                Date &amp; Time (IST): <span id="certDateSpan">—</span>
+              </div>
+              <div style="display:flex; justify-content:space-between; align-items:flex-end; gap:10px;">
+                <div class="visual-slot" id="certStampSlot"><div class="sig-placeholder">Stamp / शिक्का</div></div>
+                <div class="visual-slot" style="margin-left:auto;">
+                  <div id="certSigVisual"><div class="sig-placeholder">Signature / सही</div></div>
+                  <div style="font-size:12.5px; font-weight:800; color:#0c4a6e;">Dr. Omkar Arvind Jadhav</div>
+                  <div style="font-size:11px; color:#475569; font-weight:700;">REG: 1-90632-A</div>
+                </div>
+              </div>
+              <div class="cert-vert-clinic-meta">
+                📞 / WhatsApp: 9921830096<br>
+                Shop No. 3, Ginny Belina Building, Wing D, Porwal Sathe Vasti Road, Lohegaon, Pune - 411047
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 8: REFERRAL & REVENUE -->
+    <section id="tab-referral" class="card hidden no-print">
+      <h2 class="section-title">🏥 Referral &amp; Diagnostic Revenue</h2>
+      <div class="grid-4">
+        <div class="field"><label for="refCenter">Diagnostic Center</label><select id="refCenter"><option value="Vighnaharta Diagnostic Center">Vighnaharta Diagnostic Center</option><option value="Poona Diagnostic Center">Poona Diagnostic Center</option><option value="Other Center">Other Center</option></select></div>
+        <div class="field"><label for="refTest">Referred Test</label><input id="refTest" type="text" placeholder="USG, X-Ray, CBC, MRI"></div>
+        <div class="field"><label for="refRevenue">Amount Received (₹)</label><input id="refRevenue" type="number" placeholder="500"></div>
+        <div class="field"><label for="refDate">Date</label><input id="refDate" type="date"></div>
+      </div>
+      <div class="btn-row"><button type="button" class="btn btn-success" onclick="saveReferralRecord()">💾 Save Referral</button><button type="button" class="btn btn-wa" onclick="sendReferralWhatsApp()">📲 Send on WhatsApp</button></div>
+      <div class="kpi-grid" style="margin-top:14px;">
+        <div class="kpi-card"><div class="kpi-label">Total Referrals</div><div class="kpi-val" id="refTotalCount">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Total Revenue</div><div class="kpi-val" id="refTotalRev">₹0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Vighnaharta</div><div class="kpi-val" id="refVigRev">₹0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Poona Diagnostic</div><div class="kpi-val" id="refPoonaRev">₹0</div></div>
+      </div>
+      <table><thead><tr><th>Date</th><th>Patient</th><th>Center</th><th>Test</th><th>Revenue ₹</th></tr></thead><tbody id="referralTableBody"></tbody></table>
+    </section>
+
+    <!-- TAB 9: CRM & REGISTER -->
+    <section id="tab-crm" class="card hidden no-print">
+      <h2 class="section-title">📊 Clinic CRM &amp; Medical Register</h2>
+      <div class="kpi-grid">
+        <div class="kpi-card"><div class="kpi-label">Today's Patients</div><div class="kpi-val" id="kpiDailyPts">0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Morning Collection</div><div class="kpi-val" id="kpiMorningAmt">₹0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Evening Collection</div><div class="kpi-val" id="kpiEveningAmt">₹0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Today's Total</div><div class="kpi-val" id="kpiDailyAmt">₹0</div></div>
+        <div class="kpi-card"><div class="kpi-label">Monthly Total</div><div class="kpi-val" id="kpiMonthlyAmt">₹0</div></div>
+      </div>
+      <table><thead><tr><th>Date</th><th>Time (IST 12-Hr)</th><th>Session</th><th>Name</th><th>Symptoms / Diagnosis</th><th>Medicines</th><th>Fee ₹</th></tr></thead><tbody id="recordBookBody"></tbody></table>
+    </section>
+
+    <!-- TAB 10: 2027 PLAN + BOT -->
+    <section id="tab-studio" class="card hidden no-print">
+      <h2 class="section-title">🚀 2027 Clinic Growth Plan &amp; Smart Chatbot</h2>
+      <div class="quick-panel" style="margin-top:0;">
+        <ul style="margin:6px 0 0; padding-left:18px; font-size:13.2px; line-height:1.7;">
+          <li><strong>Daily Case Study (15–20 mins):</strong> Note top 3 complaints and share clear patient care tips.</li>
+          <li><strong>Follow-up &amp; Review:</strong> Send timely WhatsApp follow-ups and Google review links.</li>
+        </ul>
+      </div>
+      <div class="chat-box" id="appChatBox" style="margin-top:12px;"><div class="chat-msg chat-bot">Hello Dr. Omkar! Commands: "Contacts", "Certificates", "10 PM report", "Google Business", "Follow-up", "Night Mode", "Day Mode", "Settings".</div></div>
+      <div style="display:flex; gap:8px; margin-top:8px;">
+        <input id="chatUserInput" type="text" placeholder="Type or speak here..." onkeydown="if(event.key==='Enter') sendChatMessage();">
+        <button type="button" class="btn btn-purple btn-sm" onclick="startChatVoice()">🎙️ Speak</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="sendChatMessage()">Send</button>
+      </div>
+    </section>
+
+    <!-- TAB 11: SETTINGS -->
+    <section id="tab-settings" class="card hidden no-print">
+      <h2 class="section-title">⚙️ Settings — Logo, Profile Photo, Signature &amp; Stamp</h2>
+      <div class="grid-4">
+        <div class="field"><label>1. Clinic Logo</label><input type="file" accept="image/*" onchange="handleAssetUpload(this, 'logo')"><div class="settings-preview-box" id="prevLogoBox">No Logo</div></div>
+        <div class="field"><label>2. Profile Photo</label><input type="file" accept="image/*" onchange="handleAssetUpload(this, 'profile')"><div class="settings-preview-box" id="prevProfileBox">No Profile Photo</div></div>
+        <div class="field"><label>3. Signature (सही)</label><input type="file" accept="image/*" onchange="handleAssetUpload(this, 'sig')"><div class="settings-preview-box" id="prevSigBox">No Signature</div></div>
+        <div class="field"><label>4. Stamp (शिक्का)</label><input type="file" accept="image/*" onchange="handleAssetUpload(this, 'stamp')"><div class="settings-preview-box" id="prevStampBox">No Stamp</div></div>
+      </div>
+      <div class="status-msg" id="settingsStatus"></div>
+    </section>
+  </div>
+
+  <script>
+    const VISITS_KEY = "mm_emr_visits_v28";
+    const CONTACTS_KEY = "mm_emr_contacts_v28";
+    const REF_KEY = "mm_emr_refs_v28";
+    const ASSETS_KEY = "mm_emr_assets_v28";
+    const FU_KEY = "mm_emr_fu_v28";
+    const FAV_MEDS_KEY = "mm_emr_favmeds_v28";
+    const GBP_LINK_KEY = "mm_emr_gbp_link_v28";
+    const GBP_PROFILES_KEY = "mm_emr_gbp_profiles_v28";
+    const GBP_LOG_KEY = "mm_emr_gbp_log_v28";
+    const THEME_KEY = "mm_emr_theme_v28";
+
+    let globalLang = "mr";
+    let medicines = [];
+    let deferredPrompt = null;
+
+    /* FULL DOSING OPTIONS: OD / BD / TDS / QID (Before & After Food), HS, SOS, STAT */
+    const QTY_OPTIONS = [
+      "1 Tab", "1/2 Tab", "2 Tab", "1 Cap",
+      "2.5 ml", "5 ml", "7.5 ml", "10 ml", "15 ml",
+      "5 Drops", "10 Drops",
+      "100 ml IV", "500 ml IV", "1 Amp / Vial", "Local Application"
+    ];
+
+    const TIMING_OPTIONS = {
+      mr: [
+        "OD After Food / दिवसातून १ वेळा जेवणानंतर",
+        "OD Before Food / दिवसातून १ वेळा जेवणाआधी",
+        "BD After Food / सकाळी-रात्री जेवणानंतर (२ वेळा)",
+        "BD Before Food / सकाळी-रात्री जेवणाआधी (२ वेळा)",
+        "TDS After Food / सकाळी-दुपारी-रात्री जेवणानंतर (३ वेळा)",
+        "TDS Before Food / सकाळी-दुपारी-रात्री जेवणाआधी (३ वेळा)",
+        "QID After Food / दिवसातून ४ वेळा जेवणानंतर",
+        "QID Before Food / दिवसातून ४ वेळा जेवणाआधी",
+        "HS / रात्री झोपण्यापूर्वी",
+        "SOS / गरजेनुसार",
+        "STAT / आत्ता १ डोस",
+        "IV Infusion / IM Injection",
+        "Local Application / बाह्य लेप"
+      ],
+      hi: [
+        "OD After Food / दिन में 1 बार खाने के बाद",
+        "OD Before Food / दिन में 1 बार खाने से पहले",
+        "BD After Food / सुबह-शाम खाने के बाद (2 बार)",
+        "BD Before Food / सुबह-शाम खाने से पहले (2 बार)",
+        "TDS After Food / सुबह-दोपहर-रात खाने के बाद (3 बार)",
+        "TDS Before Food / सुबह-दोपहर-रात खाने से पहले (3 बार)",
+        "QID After Food / दिन में 4 बार खाने के बाद",
+        "QID Before Food / दिन में 4 बार खाने से पहले",
+        "HS / रात को सोते समय",
+        "SOS / जरूरत पड़ने पर",
+        "STAT / तुरंत 1 खुराक",
+        "IV Infusion / IM Injection",
+        "Local Application / बाहरी लेप"
+      ],
+      en: [
+        "OD After Food (Once daily after food)",
+        "OD Before Food (Once daily before food)",
+        "BD After Food (Twice daily after food)",
+        "BD Before Food (Twice daily before food)",
+        "TDS After Food (Three times daily after food)",
+        "TDS Before Food (Three times daily before food)",
+        "QID After Food (Four times daily after food)",
+        "QID Before Food (Four times daily before food)",
+        "HS (At bedtime)",
+        "SOS (If required)",
+        "STAT (Single dose now)",
+        "IV Infusion / IM Injection",
+        "Local Application"
+      ]
+    };
+
+    const DURATION_OPTIONS = {
+      mr: ["1 Day / १ दिवस", "2 Days / २ दिवस", "3 Days / ३ दिवस", "5 Days / ५ दिवस", "7 Days / ७ दिवस", "10 Days / १० दिवस", "14 Days / १४ दिवस", "1 Month / १ महिना", "STAT / १ डोस"],
+      hi: ["1 Day / 1 दिन", "2 Days / 2 दिन", "3 Days / 3 दिन", "5 Days / 5 दिन", "7 Days / 7 दिन", "10 Days / 10 दिन", "14 Days / 14 दिन", "1 Month / 1 महीना", "STAT / 1 खुराक"],
+      en: ["1 Day", "2 Days", "3 Days", "5 Days", "7 Days", "10 Days", "14 Days", "1 Month", "STAT"]
+    };
+
+    /* INSTALL APP */
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+    async function triggerInstallApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+      } else {
+        alert("मोबाईल / लॅपटॉपवर इन्स्टॉल करण्यासाठी:\n• Android Chrome: उजव्या कोपऱ्यातील ⋮ → 'Add to Home screen / Install app'\n• Desktop Chrome / Edge: Address bar मधील Install चिन्ह किंवा ⋮ → 'Install page as app'\n\n(GitHub Pages वर index.html अपलोड केल्यास थेट App सारखे इन्स्टॉल होते.)");
+      }
+    }
+
+    function setTheme(mode) {
+      const isNight = mode === "night";
+      document.body.classList.toggle("dark-mode", isNight);
+      document.getElementById("btn-theme-day").classList.toggle("active", !isNight);
+      document.getElementById("btn-theme-night").classList.toggle("active", isNight);
+      localStorage.setItem(THEME_KEY, mode);
+    }
+
+    function getIstDateAnd12HrTime() {
+      const now = new Date();
+      const istDate = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
+      const ist24 = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }).format(now);
+      return { istDate, ist24 };
+    }
+
+    function format12HrIst(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return "— IST";
+      const [hStr, mStr] = hhmm.split(":");
+      let h = parseInt(hStr, 10);
+      const m = mStr.slice(0, 2);
+      if (isNaN(h)) return hhmm + " IST";
+      const ampm = h >= 12 ? "PM" : "AM";
+      h = h % 12; if (h === 0) h = 12;
+      return `${String(h).padStart(2, "0")}:${m} ${ampm} IST`;
+    }
+
+    function normalizePhone(raw) {
+      let digits = String(raw || "").replace(/\D/g, "");
+      if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+      if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+      return digits;
+    }
+
+    const initIst = getIstDateAnd12HrTime();
+    const todayIso = initIst.istDate;
+    document.getElementById("ptDate").value = todayIso;
+    document.getElementById("ptTime").value = initIst.ist24;
+    document.getElementById("refDate").value = todayIso;
+    document.getElementById("cntDate").value = todayIso;
+
+    const savedGbpUrl = localStorage.getItem(GBP_LINK_KEY);
+    if (savedGbpUrl) document.getElementById("gbpReviewLinkInput").value = savedGbpUrl;
+
+    function selectCertType(type) {
+      document.getElementById("certSelect").value = type;
+      syncAll();
+    }
+
+    function printPrescriptionPdf() {
+      syncAll();
+      window.print();
+    }
+
+    function resetForNextPatient(showMsg = false) {
+      const freshIst = getIstDateAnd12HrTime();
+      document.getElementById("ptName").value = "";
+      document.getElementById("ptPhone").value = "";
+      document.getElementById("ptAgeSex").value = "";
+      document.getElementById("ptDate").value = freshIst.istDate;
+      document.getElementById("ptTime").value = freshIst.ist24;
+      document.getElementById("ptFee").value = "";
+      ["vBP","vPulse","vSpo2","vTemp","vRR","vWeight","rxComplaints","rxDiagnosis","medName","rxAdvice","fuReviewPhone"].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = "";
+      });
+      medicines = [];
+      renderMedicines();
+      syncAll();
+      if (showMsg) document.getElementById("saveStatus").textContent = "🔄 नवीन पेशंटसाठी पेज रिफ्रेश व रेडी आहे!";
+      document.getElementById("ptName").focus();
+    }
+
+    /* FAVORITE MEDS */
+    const DEFAULT_FAV_MEDS = {
+      cold: ["Dolo 650 Tab", "Discodin Syrup 100 ml", "Ascoril-LS Syrup", "Azithral 500"],
+      diarrhea: ["ORS Sachet", "Enterogermina 5ml", "Vibact-DS", "Zinc Syrup"],
+      regular: ["Zerodol-MR Tab", "Pan-D Cap", "Combiflam Tab", "Ultracet Tab"]
+    };
+    function getFavMeds() {
+      try { return JSON.parse(localStorage.getItem(FAV_MEDS_KEY) || "null") || DEFAULT_FAV_MEDS; }
+      catch { return DEFAULT_FAV_MEDS; }
+    }
+    function renderFavMeds() {
+      const fav = getFavMeds();
+      ["cold", "diarrhea", "regular"].forEach(cat => {
+        const boxId = cat === "cold" ? "favColdChips" : cat === "diarrhea" ? "favDiarrheaChips" : "favRegularChips";
+        document.getElementById(boxId).innerHTML = (fav[cat] || []).map(m =>
+          `<button type="button" class="chip-btn" onclick="quickAddFavToRx('${escapeJs(m)}')">+ ${escapeHtml(m)}</button>`
+        ).join("");
+      });
+    }
+    function saveFavMed(cat) {
+      const inpId = cat === "cold" ? "favColdInput" : cat === "diarrhea" ? "favDiarrheaInput" : "favRegularInput";
+      const val = document.getElementById(inpId).value.trim();
+      if (!val) return;
+      const fav = getFavMeds();
+      if (!fav[cat]) fav[cat] = [];
+      if (!fav[cat].includes(val)) fav[cat].push(val);
+      localStorage.setItem(FAV_MEDS_KEY, JSON.stringify(fav));
+      document.getElementById(inpId).value = "";
+      renderFavMeds();
+    }
+    function smartDefaultQty(medName) {
+      const low = (medName || "").toLowerCase();
+      if (low.includes("syrup") || low.includes("srp") || low.includes("susp")) return "5 ml";
+      if (low.includes("drop")) return "5 Drops";
+      if (low.includes("iv")) return "500 ml IV";
+      if (low.includes("inj")) return "1 Amp / Vial";
+      return document.getElementById("medQtyDose").value || "1 Tab";
+    }
+    function quickAddFavToRx(medName) {
+      medicines.push({
+        name: medName,
+        qty: smartDefaultQty(medName),
+        how: document.getElementById("medTimingMeal").value,
+        dur: document.getElementById("medDuration").value
+      });
+      renderMedicines();
+    }
+    function addFavMedRow(cat) {
+      const fav = getFavMeds();
+      (fav[cat] || []).forEach(m => quickAddFavToRx(m));
+    }
+
+    /* MEDICINES WITH INLINE EDITING */
+    function addMedicineFromInputs() {
+      const name = document.getElementById("medName").value.trim();
+      if (!name) return;
+      medicines.push({
+        name,
+        qty: document.getElementById("medQtyDose").value || smartDefaultQty(name),
+        how: document.getElementById("medTimingMeal").value,
+        dur: document.getElementById("medDuration").value
+      });
+      document.getElementById("medName").value = "";
+      document.getElementById("medSearchDropdown").classList.add("hidden");
+      renderMedicines();
+    }
+    function updateMedicineField(idx, field, val) {
+      if (!medicines[idx]) return;
+      medicines[idx][field] = val;
+      renderPrevMedTableOnly();
+    }
+    function removeMedicine(i) {
+      medicines.splice(i, 1);
+      renderMedicines();
+    }
+    function renderPrevMedTableOnly() {
+      document.getElementById("prevMedBody").innerHTML = medicines.length
+        ? medicines.map((m, i) => `<tr><td>${i+1}</td><td><strong>${escapeHtml(m.name)}</strong></td><td>${escapeHtml(m.qty)}</td><td>${escapeHtml(m.how)}</td><td>${escapeHtml(m.dur)}</td></tr>`).join("")
+        : '<tr><td colspan="5" style="text-align:center;">—</td></tr>';
+    }
+    function renderMedicines() {
+      const timings = TIMING_OPTIONS[globalLang] || TIMING_OPTIONS.en;
+      const durs = DURATION_OPTIONS[globalLang] || DURATION_OPTIONS.en;
+
+      document.getElementById("medInputBody").innerHTML = medicines.map((m, i) => {
+        const qtyOpts = [...QTY_OPTIONS];
+        if (m.qty && !qtyOpts.includes(m.qty)) qtyOpts.unshift(m.qty);
+        const tOpts = [...timings];
+        if (m.how && !tOpts.includes(m.how)) tOpts.unshift(m.how);
+        const dOpts = [...durs];
+        if (m.dur && !dOpts.includes(m.dur)) dOpts.unshift(m.dur);
+
+        return `<tr>
+          <td><input type="text" value="${escapeHtml(m.name)}" oninput="updateMedicineField(${i}, 'name', this.value)"></td>
+          <td><select onchange="updateMedicineField(${i}, 'qty', this.value)">${qtyOpts.map(q => `<option value="${escapeHtml(q)}" ${q===m.qty?'selected':''}>${escapeHtml(q)}</option>`).join("")}</select></td>
+          <td><select onchange="updateMedicineField(${i}, 'how', this.value)">${tOpts.map(t => `<option value="${escapeHtml(t)}" ${t===m.how?'selected':''}>${escapeHtml(t)}</option>`).join("")}</select></td>
+          <td><select onchange="updateMedicineField(${i}, 'dur', this.value)">${dOpts.map(d => `<option value="${escapeHtml(d)}" ${d===m.dur?'selected':''}>${escapeHtml(d)}</option>`).join("")}</select></td>
+          <td><button type="button" class="btn btn-danger" onclick="removeMedicine(${i})">Remove</button></td>
+        </tr>`;
+      }).join("");
+      renderPrevMedTableOnly();
+    }
+
+    /* CONTACTS */
+    function getContacts() {
+      try { const a = JSON.parse(localStorage.getItem(CONTACTS_KEY) || "[]"); return Array.isArray(a) ? a : []; }
+      catch { return []; }
+    }
+    function saveContactAuto(name, phone, dateStr, note = "Clinic Visit") {
+      const cleanName = String(name || "").trim();
+      const normPhone = normalizePhone(phone);
+      if (!cleanName || normPhone.length < 10) return false;
+      const list = getContacts();
+      const idx = list.findIndex(c => normalizePhone(c.phone) === normPhone);
+      if (idx >= 0) {
+        list[idx].name = cleanName;
+        list[idx].phone = normPhone;
+        list[idx].lastVisit = dateStr || todayIso;
+        if (note) list[idx].note = note;
+        const [item] = list.splice(idx, 1);
+        list.unshift(item);
+      } else {
+        list.unshift({ id: Date.now().toString() + Math.floor(Math.random()*1000), name: cleanName, phone: normPhone, lastVisit: dateStr || todayIso, note });
+      }
+      localStorage.setItem(CONTACTS_KEY, JSON.stringify(list));
+      renderContacts();
+      populateFest2027Patients();
+      return true;
+    }
+    function addManualContact() {
+      const name = document.getElementById("cntName").value.trim();
+      const phone = document.getElementById("cntPhone").value.trim();
+      const lastVisit = document.getElementById("cntDate").value || todayIso;
+      const note = document.getElementById("cntNote").value.trim() || "Old Patient";
+      if (!name || normalizePhone(phone).length < 10) { alert("कृपया नाव आणि योग्य 10-अंकी WhatsApp नंबर भरा."); return; }
+      saveContactAuto(name, phone, lastVisit, note);
+      document.getElementById("cntName").value = ""; document.getElementById("cntPhone").value = ""; document.getElementById("cntNote").value = "";
+      document.getElementById("cntStatus").textContent = `✅ '${name}' सेव्ह झाले!`;
+    }
+    function deleteContact(id) { localStorage.setItem(CONTACTS_KEY, JSON.stringify(getContacts().filter(c => c.id !== id))); renderContacts(); }
+    function renderContacts() {
+      const list = getContacts();
+      document.getElementById("cntTotalCount").textContent = list.length;
+      document.getElementById("cntWaCount").textContent = list.filter(c => normalizePhone(c.phone).length >= 10).length;
+      document.getElementById("contactsTableBody").innerHTML = list.length
+        ? list.map(c => {
+            const gbp = document.getElementById("gbpReviewLinkInput").value.trim() || "(Google Review Link)";
+            const fuMsg = `नमस्कार ${c.name}, MM Health Care कडून फॉलो-अप: आपली भेट कशी होती? काही त्रास असल्यास कळवा (9921830096).`;
+            const rvMsg = `नमस्कार ${c.name}, MM Health Care ला भेट दिल्याबद्दल धन्यवाद! Google Review नक्की द्या:\n${gbp}`;
+            return `<tr><td><strong>${escapeHtml(c.name)}</strong></td><td>${escapeHtml(c.phone)}</td><td>${escapeHtml(c.lastVisit||"-")}</td><td>${escapeHtml(c.note||"-")}</td>
+              <td style="display:flex; gap:5px; flex-wrap:wrap;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openWa('${escapeJs(c.phone)}','${escapeJs(fuMsg)}')">Follow-up</button>
+                <button type="button" class="btn btn-gold btn-sm" onclick="openWa('${escapeJs(c.phone)}','${escapeJs(rvMsg)}')">Review</button>
+                <button type="button" class="btn btn-danger btn-sm" onclick="deleteContact('${escapeJs(c.id)}')">Del</button>
+              </td></tr>`;
+          }).join("")
+        : '<tr><td colspan="5" style="text-align:center;">अद्याप कॉन्टॅक्ट्स सेव्ह नाहीत.</td></tr>';
+    }
+    function exportContactsVcf() {
+      const list = getContacts(); if (!list.length) { alert("सेव्ह केलेले कॉन्टॅक्ट्स नाहीत."); return; }
+      let vcf = "";
+      list.forEach(c => { let p = normalizePhone(c.phone); if (p.length===10) p = "+91"+p; vcf += `BEGIN:VCARD\nVERSION:3.0\nFN:MM - ${c.name}\nTEL;TYPE=CELL:${p}\nEND:VCARD\n`; });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard;charset=utf-8" })); a.download = "MM_Health_Care_Contacts.vcf"; a.click();
+    }
+    function exportContactsCsv() {
+      let csv = "Name,Phone,LastVisit,Note\n";
+      getContacts().forEach(c => { csv += `"${c.name}","${c.phone}","${c.lastVisit}","${c.note}"\n`; });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" })); a.download = "MM_Health_Care_Contacts.csv"; a.click();
+    }
+    function exportContactsJson() {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(getContacts(), null, 2)], { type: "application/json" })); a.download = "MM_Health_Care_Contacts.json"; a.click();
+    }
+
+    /* SYMPTOMS / DIAG / ADVICE / MEDICINE DB */
+    const ADVICE_DATA = {
+      mr: [
+        "कोमट पाणी भरपूर प्या / Drink plenty of warm water.",
+        "थंड पाणी, कोल्ड ड्रिंक्स व आईस्क्रीम टाळा / Avoid cold water, cold drinks & ice cream.",
+        "पुरेशी विश्रांती घ्या व ७–८ तास झोप घ्या / Take adequate rest and 7–8 hours of sleep.",
+        "हलका, ताजा आणि घरगुती आहार घ्या / Eat light, fresh, home-cooked food.",
+        "तळलेले, तेलकट आणि अति तिखट अन्न टाळा / Avoid oily, fried & very spicy food.",
+        "औषधांचा पूर्ण कोर्स वेळेवर पूर्ण करा / Complete the full course of medicines on time.",
+        "गरम पाण्यात मीठ टाकून गुळण्या करा / Do warm salt water gargles.",
+        "वाफ घ्या (Steam Inhalation) / Take steam inhalation twice daily.",
+        "अति ताप किंवा त्रास वाढल्यास तात्काळ संपर्क साधा / Contact immediately if worsening.",
+        "नियमित फॉलो-अपसाठी ३–५ दिवसांनी भेटा / Visit for follow-up in 3–5 days."
+      ],
+      hi: [
+        "गुनगुना पानी भरपूर पिएं / Drink plenty of warm water.",
+        "ठंडा पानी व आइसक्रीम से बचें / Avoid cold water & ice cream.",
+        "पूरा आराम करें और 7–8 घंटे की नींद लें / Take adequate rest.",
+        "हल्का और घर का बना भोजन करें / Eat light, home-cooked food.",
+        "दवाइयों का पूरा कोर्स समय पर पूरा करें / Complete full course."
+      ],
+      en: [
+        "Drink plenty of warm water.",
+        "Avoid cold water, cold drinks & ice cream.",
+        "Take adequate rest and 7–8 hours of sleep.",
+        "Eat light, fresh, home-cooked food.",
+        "Complete the full course of medicines on time.",
+        "Visit for follow-up in 3–5 days."
+      ]
+    };
+
+    const SYMPTOMS_DATA = {
+      mr: ["ताप / Fever", "सर्दी व खोकला / Cold & Cough", "घसा दुखणे / Sore Throat", "डोकेदुखी / Headache", "अंगदुखी / Bodyache", "ॲसिडिटी / Acidity", "उलटी / Vomiting", "जुलाब / Loose Motions", "पोटदुखी / Abdominal Pain", "सांधे व कंबरदुखी / Back Pain", "खाज व पुरळ / Rash", "अशक्तपणा / Weakness"],
+      hi: ["बुखार / Fever", "सर्दी व खांसी / Cold & Cough", "गले में दर्द / Sore Throat", "सिरदर्द / Headache", "बदन दर्द / Bodyache", "एसिडिटी / Acidity", "उल्टी / Vomiting", "दस्त / Loose Motions", "पेट दर्द / Abdominal Pain", "कमर दर्द / Back Pain"],
+      en: ["Fever", "Cold & Cough", "Sore Throat", "Headache", "Bodyache", "Acidity & Gas", "Vomiting", "Loose Motions", "Abdominal Pain", "Back Pain", "Skin Rash", "Weakness"]
+    };
+
+    const DIAG_DATA = {
+      mr: ["Acute Viral Fever", "URTI", "Bronchitis", "Gastritis / APD", "Acute Gastroenteritis (AGE)", "HTN", "Type 2 DM", "Myalgia / LBP", "UTI", "Dermatitis"],
+      hi: ["Acute Viral Fever", "URTI", "Bronchitis", "Gastritis / APD", "AGE", "HTN", "Type 2 DM", "Myalgia", "UTI", "Dermatitis"],
+      en: ["Acute Viral Fever", "URTI", "Bronchitis", "Gastritis / APD", "AGE", "Hypertension", "Type 2 DM", "Myalgia / LBP", "UTI", "Dermatitis"]
+    };
+
+    const MEDICINE_DB = [
+      { cat: "Painkiller", name: "Zerodol-MR Tab (Aceclofenac + PCM + Chlorzoxazone)", mg: "100+325+250 mg" },
+      { cat: "Painkiller", name: "Ultracet Tab (Tramadol + PCM)", mg: "37.5+325 mg" },
+      { cat: "Painkiller", name: "Dolo 650 / Zerodol-P / Zerodol-SP / Combiflam", mg: "Tab" },
+      { cat: "IV Fluid", name: "NS 500 ml / 100 ml IV", mg: "IV Fluid" },
+      { cat: "IV Fluid", name: "RL 500 ml IV", mg: "IV Fluid" },
+      { cat: "IV Fluid", name: "DNS 500 ml IV", mg: "IV Fluid" },
+      { cat: "Injection", name: "Dynapar Injection (Diclofenac)", mg: "IM/IV" },
+      { cat: "Injection", name: "CPM / Avil / PCM Injection", mg: "IM/IV" },
+      { cat: "Pediatric", name: "Calpol Drops / Crocin 120 / Dolo 250 / Ibugesic Plus", mg: "ml / Drops" },
+      { cat: "Pediatric", name: "Enterogermina 5ml / Zinc Syrup / ORS", mg: "ml" },
+      { cat: "Gynec", name: "Shatavari Kalp / Fefol / Orofer-XT / Drotin", mg: "Tab / Cap" },
+      { cat: "Dermat Cream", name: "Ketofress-CT / Candid-B / T-Bact / Betadine", mg: "Cream" },
+      { cat: "Cough Syrup", name: "Discodin / Ascoril-LS / Benadryl / Grilinctus Syrup", mg: "5–10 ml" }
+    ];
+    const CAT_FILTERS = ["All", "Painkiller", "IV Fluid", "Injection", "Pediatric", "Gynec", "Dermat Cream", "Cough Syrup"];
+
+    function rebuildLanguageControls() {
+      const syms = SYMPTOMS_DATA[globalLang] || SYMPTOMS_DATA.en;
+      const diags = DIAG_DATA[globalLang] || DIAG_DATA.en;
+      const advs = ADVICE_DATA[globalLang] || ADVICE_DATA.en;
+      const timings = TIMING_OPTIONS[globalLang] || TIMING_OPTIONS.en;
+      const durs = DURATION_OPTIONS[globalLang] || DURATION_OPTIONS.en;
+
+      document.getElementById("symptomsQuickChips").innerHTML = syms.map(s => `<button type="button" class="chip-btn" onclick="appendValue('rxComplaints','${escapeJs(s)}')">+ ${escapeHtml(s)}</button>`).join("");
+      document.getElementById("diagQuickChips").innerHTML = diags.map(d => `<button type="button" class="chip-btn" onclick="appendValue('rxDiagnosis','${escapeJs(d)}')">✓ ${escapeHtml(d)}</button>`).join("");
+      document.getElementById("medQuickCatChips").innerHTML = CAT_FILTERS.map(c => `<button type="button" class="chip-btn" onclick="document.getElementById('medName').value='${c==='All'?'':c}'; renderSearchDropdown();">${c}</button>`).join("");
+      document.getElementById("adviceQuickChips").innerHTML = advs.map(a => `<button type="button" class="chip-btn" onclick="appendValue('rxAdvice','${escapeJs(a)}')">+ ${escapeHtml(a)}</button>`).join("");
+
+      document.getElementById("medQtyDose").innerHTML = QTY_OPTIONS.map(q => `<option value="${escapeHtml(q)}">${escapeHtml(q)}</option>`).join("");
+      document.getElementById("medTimingMeal").innerHTML = timings.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
+      document.getElementById("medDuration").innerHTML = durs.map(d => `<option value="${escapeHtml(d)}">${escapeHtml(d)}</option>`).join("");
+      renderMedicines();
+    }
+
+    function addCommonAdvicePack() { (ADVICE_DATA[globalLang] || ADVICE_DATA.en).slice(0, 5).forEach(a => appendValue("rxAdvice", a)); }
+    function setGlobalLang(lang, btnEl) {
+      globalLang = lang;
+      ["gl-mr","gl-hi","gl-en"].forEach(id => document.getElementById(id)?.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      document.getElementById("slipLangSelect").value = lang;
+      document.getElementById("fest2027Lang").value = lang;
+      rebuildLanguageControls();
+      updateFest2027();
+      syncAll();
+    }
+    function appendValue(id, val) {
+      const el = document.getElementById(id);
+      const cur = el.value.trim();
+      el.value = cur ? (cur.includes(val) ? cur : cur + " | " + val) : val;
+      syncAll();
+    }
+    function renderSearchDropdown() {
+      const q = document.getElementById("medName").value.trim().toLowerCase();
+      const dd = document.getElementById("medSearchDropdown");
+      const matches = q ? MEDICINE_DB.filter(x => x.name.toLowerCase().includes(q) || x.cat.toLowerCase().includes(q)) : MEDICINE_DB;
+      if (!matches.length) { dd.classList.add("hidden"); return; }
+      dd.classList.remove("hidden");
+      dd.innerHTML = matches.map(m => `<div class="med-option-item" onclick="pickMed('${escapeJs(m.name)}')"><span><strong>${escapeHtml(m.name)}</strong></span><span><span class="cat-tag">${escapeHtml(m.cat)}</span> <span class="mg-tag">${escapeHtml(m.mg)}</span></span></div>`).join("");
+    }
+    function pickMed(n) { document.getElementById("medName").value = n; document.getElementById("medSearchDropdown").classList.add("hidden"); }
+
+    function syncAll() {
+      const name = document.getElementById("ptName").value.trim() || "—";
+      const age = document.getElementById("ptAgeSex").value.trim() || "—";
+      const dt = document.getElementById("ptDate").value || todayIso;
+      const tm12 = format12HrIst(document.getElementById("ptTime").value);
+
+      document.getElementById("prevRxName").textContent = name;
+      document.getElementById("prevRxAgeSex").textContent = age;
+      document.getElementById("prevRxDate").textContent = dt;
+      document.getElementById("prevRxTime").textContent = tm12;
+      document.getElementById("prevRxSession").textContent = document.getElementById("ptSession").value;
+      document.getElementById("prevBP").textContent = document.getElementById("vBP").value || "—";
+      document.getElementById("prevPulse").textContent = document.getElementById("vPulse").value || "—";
+      document.getElementById("prevSpo2").textContent = document.getElementById("vSpo2").value || "—";
+      document.getElementById("prevTemp").textContent = document.getElementById("vTemp").value || "—";
+      document.getElementById("prevRR").textContent = document.getElementById("vRR").value || "—";
+      document.getElementById("prevWt").textContent = document.getElementById("vWeight").value || "—";
+      document.getElementById("prevRxComplaints").textContent = document.getElementById("rxComplaints").value || "—";
+      document.getElementById("prevRxDiagnosis").textContent = document.getElementById("rxDiagnosis").value || "—";
+      const rawAdv = document.getElementById("rxAdvice").value.trim();
+      document.getElementById("prevRxAdvicePoints").innerHTML = (rawAdv ? rawAdv.split(/\||\n/).map(s=>s.trim()).filter(Boolean) : ["—"]).map(p => `<li>${escapeHtml(p)}</li>`).join("");
+
+      document.getElementById("prevSlipNo").textContent = document.getElementById("slipNo").value || "MM-2026-001";
+      document.getElementById("prevSlipName").textContent = name;
+      document.getElementById("prevSlipDate").textContent = `${dt} • ${tm12}`;
+      document.getElementById("prevSlipSrv").textContent = document.getElementById("slipService").value || "Consultation & Care";
+      const sAmt = document.getElementById("slipAmount").value || document.getElementById("ptFee").value;
+      document.getElementById("prevSlipAmt").textContent = sAmt ? "₹ " + sAmt : "—";
+
+      const cType = document.getElementById("certSelect").value;
+      const fromD = document.getElementById("cFromDate").value || "__________";
+      const toD = document.getElementById("cToDate").value || "__________";
+      const cond = document.getElementById("cCondition").value || "______________";
+      document.getElementById("certDateSpan").textContent = `${dt} • ${tm12}`;
+      if (cType === "illness") {
+        document.getElementById("certHeadingText").textContent = "ILLNESS CERTIFICATE";
+        document.getElementById("certFormatParagraph").innerHTML = `This is to certify that <strong>${escapeHtml(name)}</strong> (${escapeHtml(age)}) visited our clinic on <strong>${escapeHtml(dt)}</strong> at <strong>${escapeHtml(tm12)}</strong>.<br><br>He/She was suffering from <strong>${escapeHtml(cond)}</strong> and was advised strict bed rest with treatment from <strong>${escapeHtml(fromD)}</strong> to <strong>${escapeHtml(toD)}</strong>.<br><br>Thank you.`;
+      } else if (cType === "fitness") {
+        document.getElementById("certHeadingText").textContent = "FITNESS CERTIFICATE";
+        document.getElementById("certFormatParagraph").innerHTML = `This is to certify that <strong>${escapeHtml(name)}</strong> (${escapeHtml(age)}) was under our treatment from <strong>${escapeHtml(fromD)}</strong> to <strong>${escapeHtml(toD)}</strong> for <strong>${escapeHtml(cond)}</strong>.<br><br>He/She has recovered well and is now medically <strong>fit to resume work / duty</strong>.<br><br>Thank you.`;
+      } else {
+        document.getElementById("certHeadingText").textContent = "LEAVE CERTIFICATE";
+        document.getElementById("certFormatParagraph").innerHTML = `This is to certify that <strong>${escapeHtml(name)}</strong> (${escapeHtml(age)}) was examined at our clinic on <strong>${escapeHtml(dt)}</strong> at <strong>${escapeHtml(tm12)}</strong>.<br><br>Due to <strong>${escapeHtml(cond)}</strong>, medical leave is advised from <strong>${escapeHtml(fromD)}</strong> to <strong>${escapeHtml(toD)}</strong>.<br><br>Thank you.`;
+      }
+      syncFollowupReviewBox();
+    }
+
+    function saveGbpLinkAndSync() { localStorage.setItem(GBP_LINK_KEY, document.getElementById("gbpReviewLinkInput").value.trim()); syncFollowupReviewBox(); renderContacts(); }
+    function syncFollowupReviewBox() {
+      const days = parseInt(document.getElementById("fuDayOffset").value || "3", 10);
+      const baseDt = new Date((document.getElementById("ptDate").value || todayIso) + "T00:00:00");
+      baseDt.setDate(baseDt.getDate() + days);
+      const dueStr = baseDt.toISOString().split("T")[0];
+      document.getElementById("fuDueDate").value = dueStr;
+      const ptName = document.getElementById("ptName").value.trim() || "Patient";
+      const ptPhone = document.getElementById("ptPhone").value.trim();
+      if (ptPhone && !document.getElementById("fuReviewPhone").value.trim()) document.getElementById("fuReviewPhone").value = ptPhone;
+      const gbpUrl = document.getElementById("gbpReviewLinkInput").value.trim() || "(Google Review Link)";
+      document.getElementById("fuOnlyMessageBox").value = `नमस्कार ${ptName}, MM Health Care कडून फॉलो-अप रिमाइंडर: आपली ${days} दिवसांची फॉलो-अप भेट ${dueStr} रोजी आहे (9921830096).`;
+      document.getElementById("revOnlyMessageBox").value = `नमस्कार ${ptName}, MM Health Care ला भेट दिल्याबद्दल धन्यवाद! कृपया Google Review नक्की द्या:\n${gbpUrl}`;
+      document.getElementById("fuReviewMessageBox").value = `नमस्कार ${ptName}, MM Health Care कडून फॉलो-अप (${dueStr}) व Google Review विनंती:\n${gbpUrl}`;
+    }
+    function sendFollowupOnlyWa() { openWa(document.getElementById("fuReviewPhone").value || document.getElementById("ptPhone").value, document.getElementById("fuOnlyMessageBox").value); }
+    function sendReviewOnlyWa() { openWa(document.getElementById("fuReviewPhone").value || document.getElementById("ptPhone").value, document.getElementById("revOnlyMessageBox").value); }
+    function sendFollowupAndReviewWhatsApp() { openWa(document.getElementById("fuReviewPhone").value || document.getElementById("ptPhone").value, document.getElementById("fuReviewMessageBox").value); }
+
+    function getFuList() { try { return JSON.parse(localStorage.getItem(FU_KEY) || "[]"); } catch { return []; } }
+    function saveFollowupSchedule() {
+      const name = document.getElementById("ptName").value.trim() || "Patient";
+      const phone = document.getElementById("fuReviewPhone").value.trim() || document.getElementById("ptPhone").value.trim();
+      const days = document.getElementById("fuDayOffset").value, dueDate = document.getElementById("fuDueDate").value || todayIso, msg = document.getElementById("fuReviewMessageBox").value;
+      const list = getFuList(); list.unshift({ id: Date.now().toString(), name, phone, days, dueDate, msg });
+      localStorage.setItem(FU_KEY, JSON.stringify(list)); renderFuSchedule();
+      document.getElementById("fuRevStatus").textContent = `✅ Saved follow-up (${dueDate}) for ${name}!`;
+    }
+    function renderFuSchedule() {
+      const list = getFuList();
+      document.getElementById("fuScheduleBody").innerHTML = list.length ? list.map(f => `<tr><td><strong>${escapeHtml(f.dueDate)}</strong></td><td>${escapeHtml(f.name)} (${escapeHtml(f.phone||"-")})</td><td>${escapeHtml(f.days)}</td><td><button type="button" class="btn btn-wa btn-sm" onclick="openWa('${escapeJs(f.phone)}','${escapeJs(f.msg)}')">WhatsApp</button></td></tr>`).join("") : '<tr><td colspan="4" style="text-align:center;">No schedules saved.</td></tr>';
+    }
+
+    function getGbpProfiles() { try { return JSON.parse(localStorage.getItem(GBP_PROFILES_KEY) || "[]"); } catch { return []; } }
+    function connectGbpProfile() {
+      const pName = document.getElementById("gbpProfileNameInput").value.trim(), pUrl = document.getElementById("gbpProfileUrlInput").value.trim(), rUrl = document.getElementById("gbpProfileReviewUrlInput").value.trim();
+      if (!pName && !pUrl && !rUrl) { alert("Please enter profile name or link."); return; }
+      const list = getGbpProfiles(); list.unshift({ id: Date.now().toString(), name: pName || "Google Business Profile", profileUrl: pUrl, reviewUrl: rUrl });
+      localStorage.setItem(GBP_PROFILES_KEY, JSON.stringify(list));
+      if (rUrl) { document.getElementById("gbpReviewLinkInput").value = rUrl; saveGbpLinkAndSync(); }
+      document.getElementById("gbpProfileNameInput").value = ""; document.getElementById("gbpProfileUrlInput").value = ""; document.getElementById("gbpProfileReviewUrlInput").value = "";
+      document.getElementById("gbpConnectStatus").textContent = "✅ Connected!"; renderGbpPanel();
+    }
+    function removeGbpProfile(id) { localStorage.setItem(GBP_PROFILES_KEY, JSON.stringify(getGbpProfiles().filter(x => x.id !== id))); renderGbpPanel(); }
+    function getGbpLogs() { try { return JSON.parse(localStorage.getItem(GBP_LOG_KEY) || "[]"); } catch { return []; } }
+    function generateGbpAiReply() {
+      const sent = document.getElementById("gbpReviewSentiment").value;
+      document.getElementById("gbpGeneratedReply").value = sent === "negative"
+        ? "Thank you for visiting MM Health Care. We regret any inconvenience and will work to improve. Call 9921830096."
+        : "Thank you so much for your kind review and trust in MM Health Care!";
+    }
+    function saveAndCopyGbpReply() {
+      const revText = document.getElementById("gbpIncomingReview").value.trim() || "(Review)", sent = document.getElementById("gbpReviewSentiment").value, repText = document.getElementById("gbpGeneratedReply").value.trim();
+      navigator.clipboard?.writeText(repText);
+      const logs = getGbpLogs(); logs.unshift({ date: todayIso, sent, revText, repText });
+      localStorage.setItem(GBP_LOG_KEY, JSON.stringify(logs)); renderGbpPanel();
+      document.getElementById("gbpAiStatus").textContent = "✅ Saved & Copied!";
+    }
+    function renderGbpPanel() {
+      const profiles = getGbpProfiles(), visits = getVisits(), logs = getGbpLogs(), mapPt = {};
+      visits.forEach(v => { const k = (v.name||"").toLowerCase() + "|" + (v.phone||""); mapPt[k] = (mapPt[k]||0) + 1; });
+      document.getElementById("gbpStatProfiles").textContent = profiles.length;
+      document.getElementById("gbpStatVisits").textContent = visits.length;
+      document.getElementById("gbpStatRepeat").textContent = Object.values(mapPt).filter(c => c > 1).length;
+      document.getElementById("gbpStatReviews").textContent = logs.length;
+      document.getElementById("connectedGbpProfilesBody").innerHTML = profiles.length ? profiles.map(p => `<tr><td><strong>${escapeHtml(p.name)}</strong></td><td>${p.profileUrl ? `<a href="${escapeHtml(p.profileUrl)}" target="_blank">Open</a>` : "—"}</td><td>${p.reviewUrl ? `<a href="${escapeHtml(p.reviewUrl)}" target="_blank">Review</a>` : "—"}</td><td><button type="button" class="btn btn-danger btn-sm" onclick="removeGbpProfile('${p.id}')">Remove</button></td></tr>`).join("") : '<tr><td colspan="4" style="text-align:center;">No profiles yet.</td></tr>';
+      document.getElementById("gbpReviewLogBody").innerHTML = logs.length ? logs.map(l => `<tr><td>${escapeHtml(l.date)}</td><td>${escapeHtml(l.sent)}</td><td>${escapeHtml(l.revText)}</td><td>${escapeHtml(l.repText)}</td></tr>`).join("") : '<tr><td colspan="4" style="text-align:center;">No logs yet.</td></tr>';
+    }
+
+    const FEST_2027_DB = {
+      makarsankranti2027: { title: "Makar Sankranti 2027", sub: "मकर संक्रांत २०२७", bg1: "#0c4a6e", bg2: "#0d9488", accent: "#fde68a", mr: "तिळगुळ घ्या आणि गोड गोड बोला!", hi: "मकर संक्रांति की शुभकामनाएँ!", en: "Happy Makar Sankranti 2027!" },
+      shivratri2027: { title: "Maha Shivratri 2027", sub: "महाशिवरात्री २०२७", bg1: "#1e1b4b", bg2: "#0284c7", accent: "#fde68a", mr: "हर हर महादेव!", hi: "हर हर महादेव!", en: "Happy Maha Shivratri 2027!" },
+      holi2027: { title: "Holi 2027", sub: "होळी २०२७", bg1: "#be185d", bg2: "#0284c7", accent: "#fef08a", mr: "होळीच्या हार्दिक शुभेच्छा!", hi: "होली की हार्दिक शुभकामनाएँ!", en: "Happy Holi 2027!" },
+      gudipadwa2027: { title: "Gudi Padwa 2027", sub: "गुढी पाडवा २०२७", bg1: "#0c4a6e", bg2: "#b45309", accent: "#ffe9ad", mr: "गुढी पाडवा व नववर्षाच्या शुभेच्छा!", hi: "गुड़ी पड़वा की शुभकामनाएँ!", en: "Happy Gudi Padwa 2027!" },
+      eid2027: { title: "Eid Mubarak 2027", sub: "रमजान ईद २०२७", bg1: "#064e3b", bg2: "#0d9488", accent: "#fde68a", mr: "ईद मुबारक!", hi: "ईद मुबारक!", en: "Eid Mubarak 2027!" },
+      ganesh2027: { title: "Ganeshotsav 2027", sub: "गणेशोत्सव २०२७", bg1: "#7c2d12", bg2: "#c2410c", accent: "#fef08a", mr: "गणपती बाप्पा मोरया!", hi: "गणपति बप्पा मोरया!", en: "Happy Ganeshotsav 2027!" },
+      dasara2027: { title: "Dussehra 2027", sub: "दसरा २०२७", bg1: "#0c4a6e", bg2: "#a16207", accent: "#fef08a", mr: "दसऱ्याच्या हार्दिक शुभेच्छा!", hi: "दशहरा की शुभकामनाएँ!", en: "Happy Dussehra 2027!" },
+      diwali2027: { title: "Diwali 2027", sub: "दीपावली २०२७", bg1: "#1e1b4b", bg2: "#c26d18", accent: "#ffe8a3", mr: "दीपावलीच्या हार्दिक शुभेच्छा!", hi: "दीपावली की शुभकामनाएँ!", en: "Happy Diwali 2027!" }
+    };
+    function updateFest2027() {
+      const cfg = FEST_2027_DB[document.getElementById("fest2027Select").value] || FEST_2027_DB.diwali2027;
+      const lang = document.getElementById("fest2027Lang").value;
+      document.getElementById("fest2027Msg").value = `${cfg[lang] || cfg.en}\n\n*MM Health Care*\nYour Trusted Care Under One Roof\n📞 / WhatsApp: 9921830096`;
+      const canvas = document.getElementById("festivalCanvas2027"), ctx = canvas.getContext("2d");
+      const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+      grad.addColorStop(0, cfg.bg1); grad.addColorStop(1, cfg.bg2);
+      ctx.fillStyle = grad; ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.strokeStyle = cfg.accent; ctx.lineWidth = 8; ctx.strokeRect(18, 18, canvas.width - 36, canvas.height - 36);
+      ctx.textAlign = "center"; ctx.fillStyle = cfg.accent; ctx.font = "bold 38px 'Cinzel', sans-serif"; ctx.fillText(cfg.title, canvas.width / 2, 118);
+      if (lang !== "en") { ctx.fillStyle = "#ffffff"; ctx.font = "bold 26px 'Noto Sans Devanagari', sans-serif"; ctx.fillText(cfg.sub, canvas.width / 2, 160); }
+      ctx.fillStyle = "#ffe8a3"; ctx.font = "bold 34px 'Cinzel', serif"; ctx.fillText("MM Health Care", canvas.width / 2, 232);
+      ctx.fillStyle = "#e0f2fe"; ctx.font = "italic bold 20px 'Cormorant Garamond', serif"; ctx.fillText("Your Trusted Care Under One Roof", canvas.width / 2, 266);
+      ctx.fillStyle = "#ffffff"; ctx.font = "bold 20px 'Plus Jakarta Sans', sans-serif"; ctx.fillText("Dr. Omkar Arvind Jadhav (1-90632-A)  |  Dr. Shital Omkar Jadhav (73863)", canvas.width / 2, 322);
+      ctx.fillStyle = "#25d366"; ctx.fillRect(canvas.width / 2 - 185, 408, 370, 50);
+      ctx.fillStyle = "#0c4a6e"; ctx.font = "bold 24px 'Plus Jakarta Sans', sans-serif"; ctx.fillText("📞 / WhatsApp: 9921830096", canvas.width / 2, 441);
+    }
+    function downloadFest2027Image() { const a = document.createElement("a"); a.download = `mm-healthcare-${document.getElementById("fest2027Select").value}.png`; a.href = document.getElementById("festivalCanvas2027").toDataURL("image/png"); a.click(); }
+    function sendFest2027WhatsApp() { openWa(document.getElementById("fest2027Phone").value.trim() || document.getElementById("ptPhone").value.trim(), document.getElementById("fest2027Msg").value.trim()); }
+    function populateFest2027Patients() {
+      const seen = new Set(), unique = [];
+      [...getContacts(), ...getVisits()].forEach(v => { const k = normalizePhone(v.phone); if(k.length>=10 && !seen.has(k)){seen.add(k); unique.push(v);} });
+      document.getElementById("fest2027PatientSelect").innerHTML = '<option value="">-- Select Patient --</option>' + unique.map(v => `<option value="${escapeHtml(v.phone)}">${escapeHtml(v.name)} (${escapeHtml(v.phone)})</option>`).join("");
+    }
+
+    function appendChat(text, isUser = false) { const box = document.getElementById("appChatBox"), div = document.createElement("div"); div.className = "chat-msg " + (isUser ? "chat-user" : "chat-bot"); div.textContent = text; box.appendChild(div); box.scrollTop = box.scrollHeight; }
+    function sendChatMessage() {
+      const inp = document.getElementById("chatUserInput"), msg = inp.value.trim(); if (!msg) return;
+      appendChat(msg, true); inp.value = ""; const low = msg.toLowerCase();
+      if (low.includes("contact") || low.includes("कॉन्टॅक्ट")) { switchTab("contacts", document.getElementById("btn-tab-contacts")); appendChat("Opened Contacts."); }
+      else if (low.includes("cert") || low.includes("सर्टिफिकेट")) { switchTab("cert", document.getElementById("btn-tab-cert")); appendChat("Opened Vertical Certificates."); }
+      else if (low.includes("night") || low.includes("dark")) { setTheme("night"); appendChat("Switched to Night Mode."); }
+      else if (low.includes("day") || low.includes("light")) { setTheme("day"); appendChat("Switched to Day Mode."); }
+      else if (low.includes("report") || low.includes("10")) { openNightlyReportNow(); appendChat("Opened 10 PM Report."); }
+      else { appendChat("Ready! Click any tab to use EMR, Contacts, Payment Slip, or Vertical Certificates."); }
+    }
+    function startChatVoice() { const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return; const r = new SR(); r.lang = "mr-IN"; r.onresult = (e) => { document.getElementById("chatUserInput").value = e.results[0][0].transcript; sendChatMessage(); }; r.start(); }
+
+    function getVisits() { try { return JSON.parse(localStorage.getItem(VISITS_KEY) || "[]"); } catch { return []; } }
+    function getRefs() { try { return JSON.parse(localStorage.getItem(REF_KEY) || "[]"); } catch { return []; } }
+
+    function saveVisitRecord(shouldReset = true) {
+      const name = document.getElementById("ptName").value.trim();
+      if (!name) { alert("कृपया पेशंटचे नाव भरा."); return false; }
+      const phone = document.getElementById("ptPhone").value.trim();
+      const dateStr = document.getElementById("ptDate").value || todayIso;
+      const tm12 = format12HrIst(document.getElementById("ptTime").value);
+      const list = getVisits();
+      list.unshift({
+        id: Date.now().toString(), name, phone: normalizePhone(phone) || phone, date: dateStr, time12: tm12,
+        session: document.getElementById("ptSession").value, fee: parseFloat(document.getElementById("ptFee").value) || 0,
+        complaints: document.getElementById("rxComplaints").value || "-", diagnosis: document.getElementById("rxDiagnosis").value || "-",
+        medSummary: medicines.length ? medicines.map(m => `${m.name} (${m.qty}, ${m.how})`).join(", ") : "-"
+      });
+      localStorage.setItem(VISITS_KEY, JSON.stringify(list));
+      const contactSaved = saveContactAuto(name, phone, dateStr, "Clinic Visit");
+      renderCrm(); renderGbpPanel();
+      if (shouldReset) resetForNextPatient(false);
+      document.getElementById("saveStatus").textContent = contactSaved
+        ? `✅ '${name}' सेव्ह झाले + Contacts मध्ये नंबर ऑटो-अपडेट झाला!`
+        : `✅ '${name}' सेव्ह झाले!`;
+      return true;
+    }
+
+    function saveReferralRecord() {
+      const list = getRefs();
+      list.unshift({ id: Date.now().toString(), date: document.getElementById("refDate").value || todayIso, patient: document.getElementById("ptName").value.trim() || "Patient", center: document.getElementById("refCenter").value, test: document.getElementById("refTest").value.trim() || "-", revenue: parseFloat(document.getElementById("refRevenue").value) || 0 });
+      localStorage.setItem(REF_KEY, JSON.stringify(list)); renderRefs();
+    }
+    function renderRefs() {
+      const list = getRefs();
+      document.getElementById("refTotalCount").textContent = list.length;
+      document.getElementById("refTotalRev").textContent = "₹" + list.reduce((s, r) => s + r.revenue, 0).toLocaleString("en-IN");
+      document.getElementById("refVigRev").textContent = "₹" + list.filter(r => r.center.includes("Vighnaharta")).reduce((s, r) => s + r.revenue, 0).toLocaleString("en-IN");
+      document.getElementById("refPoonaRev").textContent = "₹" + list.filter(r => r.center.includes("Poona")).reduce((s, r) => s + r.revenue, 0).toLocaleString("en-IN");
+      document.getElementById("referralTableBody").innerHTML = list.length ? list.map(r => `<tr><td>${escapeHtml(r.date)}</td><td>${escapeHtml(r.patient)}</td><td>${escapeHtml(r.center)}</td><td>${escapeHtml(r.test)}</td><td><strong>₹${r.revenue}</strong></td></tr>`).join("") : '<tr><td colspan="5" style="text-align:center;">No referrals yet.</td></tr>';
+    }
+
+    function renderCrm() {
+      const visits = getVisits(), todayList = visits.filter(v => v.date === todayIso);
+      const morningAmt = todayList.filter(v => v.session === "Morning").reduce((s, v) => s + v.fee, 0);
+      const eveningAmt = todayList.filter(v => v.session === "Evening").reduce((s, v) => s + v.fee, 0);
+      const monthlyAmt = visits.filter(v => (v.date || "").startsWith(todayIso.slice(0, 7))).reduce((s, v) => s + v.fee, 0);
+      document.getElementById("kpiDailyPts").textContent = todayList.length;
+      document.getElementById("kpiMorningAmt").textContent = "₹" + morningAmt.toLocaleString("en-IN");
+      document.getElementById("kpiEveningAmt").textContent = "₹" + eveningAmt.toLocaleString("en-IN");
+      document.getElementById("kpiDailyAmt").textContent = "₹" + (morningAmt + eveningAmt).toLocaleString("en-IN");
+      document.getElementById("kpiMonthlyAmt").textContent = "₹" + monthlyAmt.toLocaleString("en-IN");
+      document.getElementById("recordBookBody").innerHTML = visits.length ? visits.map(v => `<tr><td>${escapeHtml(v.date)}</td><td>${escapeHtml(v.time12||"-")}</td><td>${escapeHtml(v.session)}</td><td><strong>${escapeHtml(v.name)}</strong></td><td>${escapeHtml(v.complaints)} / ${escapeHtml(v.diagnosis)}</td><td>${escapeHtml(v.medSummary)}</td><td><strong>₹${v.fee}</strong></td></tr>`).join("") : '<tr><td colspan="7" style="text-align:center;">No records yet.</td></tr>';
+    }
+
+    function openNightlyReportNow() {
+      const todayList = getVisits().filter(v => v.date === todayIso);
+      const mList = todayList.filter(v => v.session === "Morning"), eList = todayList.filter(v => v.session === "Evening");
+      const mAmt = mList.reduce((s, v) => s + v.fee, 0), eAmt = eList.reduce((s, v) => s + v.fee, 0);
+      document.getElementById("nightlyReportBody").innerHTML = `<strong>Date: ${todayIso} | Total Patients: ${todayList.length}</strong><br>• Morning: ${mList.length} | <strong>₹${mAmt}</strong><br>• Evening: ${eList.length} | <strong>₹${eAmt}</strong><br>• Total: <strong>₹${mAmt + eAmt}</strong>`;
+      document.getElementById("nightlyReportPanel").classList.remove("hidden");
+    }
+    function sendNightlyReportWhatsApp() {
+      const todayList = getVisits().filter(v => v.date === todayIso);
+      const mAmt = todayList.filter(v => v.session === "Morning").reduce((s, v) => s + v.fee, 0);
+      const eAmt = todayList.filter(v => v.session === "Evening").reduce((s, v) => s + v.fee, 0);
+      openWa("9921830096", `*MM Health Care — 10:00 PM Report (${todayIso})*\nPatients: ${todayList.length}\nMorning: ₹${mAmt}\nEvening: ₹${eAmt}\nTotal: ₹${mAmt + eAmt}`);
+    }
+
+    function openWa(phoneRaw, text) {
+      let d = normalizePhone(phoneRaw);
+      if (d.length === 10) d = "91" + d;
+      window.open(d ? `https://wa.me/${d}?text=${encodeURIComponent(text)}` : `https://wa.me/?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function sendPrescriptionWhatsApp() {
+      const name = document.getElementById("ptName").value.trim();
+      const phone = document.getElementById("ptPhone").value.trim();
+      const tm12 = format12HrIst(document.getElementById("ptTime").value);
+      const medLines = medicines.length ? medicines.map((m, i) => `${i+1}. ${m.name} | ${m.qty} | ${m.how} | ${m.dur}`).join("\n") : "-";
+      openWa(phone, `*MM Health Care*\nYour Trusted Care Under One Roof\nDr. Omkar Arvind Jadhav (1-90632-A)\nDate: ${document.getElementById("ptDate").value} | Time: ${tm12}\nPatient: ${name || "-"}\nSymptoms: ${document.getElementById("rxComplaints").value || "-"}\nDiagnosis: ${document.getElementById("rxDiagnosis").value || "-"}\n\n*Rx:*\n${medLines}\n\n*Advice:* ${document.getElementById("rxAdvice").value || "-"}\n\n📞 / WhatsApp: 9921830096`);
+      if (name) saveVisitRecord(true);
+    }
+    function sendSlipWhatsApp() { openWa(document.getElementById("ptPhone").value, `*MM Health Care — Payment Slip*\nPatient: ${document.getElementById("ptName").value || "-"}\nAmount: ${document.getElementById("prevSlipAmt").textContent}`); }
+    function sendCertificateWhatsApp() { openWa(document.getElementById("ptPhone").value, `*MM Health Care — ${document.getElementById("certHeadingText").textContent}*\nTO WHOMSOEVER IT MAY CONCERN\n\n${document.getElementById("certFormatParagraph").innerText}\n\nDr. Omkar Arvind Jadhav (1-90632-A)`); }
+    function sendReferralWhatsApp() { openWa(document.getElementById("ptPhone").value, `*MM Health Care — Referral*\nCenter: ${document.getElementById("refCenter").value}\nTest: ${document.getElementById("refTest").value || "-"}`); }
+
+    function handleAssetUpload(inputEl, key) {
+      const f = inputEl.files && inputEl.files[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = (e) => {
+        const a = JSON.parse(localStorage.getItem(ASSETS_KEY) || "{}");
+        a[key] = e.target.result;
+        localStorage.setItem(ASSETS_KEY, JSON.stringify(a));
+        renderAssets();
+        document.getElementById("settingsStatus").textContent = "✅ Saved & Updated!";
+      };
+      r.readAsDataURL(f);
+    }
+    function renderAssets() {
+      const a = JSON.parse(localStorage.getItem(ASSETS_KEY) || "{}");
+      if (a.logo) { ["bannerLogoBox","rxLogoSlot"].forEach(id=>{const el=document.getElementById(id); if(el) el.innerHTML=`<img src="${a.logo}"/>`;}); document.getElementById("prevLogoBox").innerHTML=`<img src="${a.logo}"/>`; }
+      if (a.profile) { const p=document.getElementById("bannerProfileImg"); p.src=a.profile; p.classList.remove("hidden"); document.getElementById("prevProfileBox").innerHTML=`<img src="${a.profile}"/>`; }
+      if (a.sig) { ["rxSigVisual","slipSigVisual","certSigVisual"].forEach(id=>{const el=document.getElementById(id); if(el) el.innerHTML=`<img src="${a.sig}"/>`;}); document.getElementById("prevSigBox").innerHTML=`<img src="${a.sig}"/>`; }
+      if (a.stamp) { ["rxStampSlot","slipStampSlot","certStampSlot"].forEach(id=>{const el=document.getElementById(id); if(el) el.innerHTML=`<img src="${a.stamp}"/>`;}); document.getElementById("prevStampBox").innerHTML=`<img src="${a.stamp}"/>`; }
+    }
+
+    function downloadHtmlCopy() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["<!DOCTYPE html>\n" + document.documentElement.outerHTML], { type: "text/html;charset=utf-8" })); a.download = "index.html"; a.click(); }
+    function exportMonthlyBackup() { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify({ visits: getVisits(), contacts: getContacts(), favMeds: getFavMeds(), referrals: getRefs(), followups: getFuList(), gbpProfiles: getGbpProfiles(), gbpLogs: getGbpLogs() }, null, 2)], { type: "application/json" })); a.download = "mm-healthcare-backup-v30.json"; a.click(); }
+    function importBackupJson(inputEl) { const f = inputEl.files && inputEl.files[0]; if (!f) return; const r = new FileReader(); r.onload = (e) => { const d = JSON.parse(e.target.result); if(Array.isArray(d.visits)) localStorage.setItem(VISITS_KEY, JSON.stringify(d.visits)); if(Array.isArray(d.contacts)) localStorage.setItem(CONTACTS_KEY, JSON.stringify(d.contacts)); if(d.favMeds) localStorage.setItem(FAV_MEDS_KEY, JSON.stringify(d.favMeds)); if(Array.isArray(d.referrals)) localStorage.setItem(REF_KEY, JSON.stringify(d.referrals)); if(Array.isArray(d.followups)) localStorage.setItem(FU_KEY, JSON.stringify(d.followups)); if(Array.isArray(d.gbpProfiles)) localStorage.setItem(GBP_PROFILES_KEY, JSON.stringify(d.gbpProfiles)); if(Array.isArray(d.gbpLogs)) localStorage.setItem(GBP_LOG_KEY, JSON.stringify(d.gbpLogs)); renderCrm(); renderContacts(); renderFavMeds(); renderRefs(); renderFuSchedule(); renderGbpPanel(); populateFest2027Patients(); }; r.readAsText(f); }
+
+    function switchTab(tabId, btnEl) {
+      ["rx","contacts","followupreview","gbp","festivals2027","slip","cert","referral","crm","studio","settings"].forEach(id => {
+        const el = document.getElementById("tab-" + id);
+        if (el) el.classList.toggle("hidden", id !== tabId);
+      });
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      if (tabId === "contacts") renderContacts();
+      if (tabId === "festivals2027") { updateFest2027(); populateFest2027Patients(); }
+      if (tabId === "followupreview") { syncFollowupReviewBox(); renderFuSchedule(); }
+      if (tabId === "gbp") renderGbpPanel();
+      if (tabId === "crm") renderCrm();
+      if (tabId === "referral") renderRefs();
+      if (tabId === "cert") syncAll();
+    }
+
+    function escapeHtml(s) { return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+    function escapeJs(s) { return String(s).replace(/\\/g,"\\\\").replace(/'/g,"\\'"); }
+
+    setTheme(localStorage.getItem(THEME_KEY) || "day");
+    rebuildLanguageControls();
+    renderFavMeds();
+    renderContacts();
+    generateGbpAiReply();
+    renderAssets();
+    renderCrm();
+    renderRefs();
+    renderFuSchedule();
+    renderGbpPanel();
+    updateFest2027();
+    populateFest2027Patients();
+    syncAll();
+  </script>
+</body>
+</html>
